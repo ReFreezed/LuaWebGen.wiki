@@ -104,12 +104,12 @@ The relative URL to the current page on the site.
 ### data
 Access data from the *data* folder.
 Type e.g. `data.cats` to retrieve the contents of `data/cats.lua`.
-See [`DATA_FILE_EXTENSIONS`](#data_file_extensions) for supported data formats.
+See [`DATA_FILE_EXTENSIONS`](Constants#data_file_extensions) for supported data formats.
 
 
 ### params
 `params` or `P`
 
-Table for storing any custom data you want. Short form for [`page.params`](#pageparams).
+Table for storing any custom data you want. Short form for [`page.params`](Objects#pageparams).
 
 

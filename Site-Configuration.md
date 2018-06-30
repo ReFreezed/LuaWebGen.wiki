@@ -37,7 +37,7 @@ config.redirections = {
 }
 ```
 
-Also see [page.aliases](#pagealiases) for page-level redirections (which work the same way),
+Also see [page.aliases](Objects#pagealiases) for page-level redirections (which work the same way),
 and [htaccess.redirect](#htaccessredirect) if you're on an Apache server.
 
 > **Note:** Queries are not yet supported for the source URLs.
