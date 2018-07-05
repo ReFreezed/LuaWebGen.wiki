@@ -4,7 +4,7 @@ To use LuaWebGen, navigate to your site's root folder and run this from the comm
 lua "path/to/LuaWebGen/main.lua" some_command [options]
 ```
 
-In Windows you can optionally add `path/to/LuaWebGen` to your [`PATH`](https://www.computerhope.com/issues/ch000549.htm)
+In Windows you can optionally add the `bin` folder to your [`PATH`](https://www.computerhope.com/issues/ch000549.htm)
 and take advantage of `webgen.exe`:
 
 ```batch
@@ -23,25 +23,30 @@ Much nicer! The rest of the documentation will use this format.
 ## Commands
 
 ### build
-```batch
-webgen build [options]
-```
+`webgen build [options]`
 
-Build the website. (Also look at available [options](#build-options).)
+Build the website. Also look at the available [build options](#build-options).
 
 ### new page
-```batch
-webgen new page "page_path"
-```
+`webgen new page "page_path"`
 
-Create a new page with some basic information. Example: `webgen new page blog/first-post.md`
+Create a new page with some basic information. Example:
+
+```batch
+webgen new page blog/first-post.md
+```
 
 ### new site
-```batch
-webgen new site "folder_name"
-```
+`webgen new site "folder_name"`
 
-Initialize a folder to contain a new site.
+Initialize a folder to contain a new site. Example:
+
+```batch
+webgen new site internetdogs
+cd internetdogs
+webgen new page blog/first-post.md
+webgen build
+```
 
 
 
@@ -51,7 +56,7 @@ Initialize a folder to contain a new site.
 Auto-build website when changes are detected. This makes LuaWebGen run until you press `Ctrl`+`C` in the command prompt.
 
 ### --drafts, -d
-Include page drafts when building. Meant for debugging.
+Include page drafts when building.
 
 ### --force, -f
 Force-update all.
