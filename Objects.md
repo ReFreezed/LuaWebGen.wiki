@@ -47,6 +47,12 @@ page.aliases = {"/my-page/", "/some-archived-page/"}
 The contents of the current page. Available in layouts.
 
 
+### page.date
+What date the page was created.
+See [[datetime|Datetime]] for the date format.
+Also see [`page.publishDate`](#pagepublishdate).
+
+
 ### page.isDraft
 If the current page is a draft.
 Drafts are excluded from the building process (unless the `--drafts` option is used).
@@ -84,9 +90,10 @@ The permanent URL to the current page.
 
 
 ### page.publishDate
-What date the page is published (in *local* time).
+What date the page is published.
 If the date is in the future then the page is excluded from the build process.
-Must have the format `"YYYY-MM-DD hh:mm:ss"`.
+The default value is [`page.date`](#pagedate).
+See [[datetime|Datetime]] for the date format.
 
 
 ### page.title

@@ -33,10 +33,10 @@ Several versions of a simplified `for` statement:
 {{end}}
 
 {{fori dog in data.dogs}}
-- {{dog.name}}
+- {{i}}: {{dog.name}}
 {{end}}
 
 {{fori data.dogs}}
-- {{it.name}}
+- {{i}}: {{it.name}}
 {{end}}
 ```

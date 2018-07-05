@@ -47,18 +47,18 @@ Initialize a folder to contain a new site.
 
 ## Build Options
 
-### `--autobuild` or `-a`
+### --autobuild, -a
 Auto-build website when changes are detected. This makes LuaWebGen run until you press `Ctrl`+`C` in the command prompt.
 
-### `--drafts` or `-d`
+### --drafts, -d
 Include page drafts when building. Meant for debugging.
 
-### `--force` or `-f`
+### --force, -f
 Force-update all.
 This makes LuaWebGen treat all previously outputted files as if they were modified.
 This has the same effect as deleting the `output` folder.
 
-### `--verbose` or `-v`
+### --verbose, -v
 Enable verbose printing in the console.
 
 

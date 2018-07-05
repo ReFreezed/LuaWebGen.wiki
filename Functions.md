@@ -8,6 +8,7 @@
 ## Utility Functions
 
 - [`a()`](#a)
+- [`ceil()`](#ceil)
 - [`chooseExistingFile()`](#chooseexistingfile)
 - [`chooseExistingImage()`](#chooseexistingimage)
 - [`cssPrefix()`](#cssprefix)
@@ -16,12 +17,15 @@
 - [`errorf()`](#errorf)
 - [`F()`](#f)
 - [`fileExists()`](#fileexists)
+- [`fileExistsInOutput()`](#fileexistsinoutput)
 - [`files()`](#files)
 - [`find()`](#find)
 - [`findAll()`](#findall)
+- [`floor()`](#floor)
 - [`formatTemplate()`](#formattemplate)
 - [`generatorMeta()`](#generatormeta)
 - [`getBasename()`](#getbasename)
+- [`getCompleteOutputPath()`](#getcompleteoutputpath)
 - [`getExtension()`](#getextension)
 - [`getFilename()`](#getfilename)
 - [`getKeys()`](#getkeys)
@@ -32,6 +36,9 @@
 - [`max()`](#max)
 - [`min()`](#min)
 - [`newBuffer()`](#newbuffer)
+- [`now()`](#now)
+- [`pairsSorted()`](#pairssorted)
+- [`prettyUrl()`](#prettyurl)
 - [`printf()`](#printf)
 - [`printfOnce()`](#printfonce)
 - [`printOnce()`](#printonce)
@@ -40,6 +47,7 @@
 - [`sortNatural()`](#sortnatural)
 - [`split()`](#split)
 - [`thumb()`](#thumb)
+- [`toDatetime()`](#todatetime)
 - [`toLua()`](#tolua)
 - [`toTime()`](#totime)
 - [`trim()`](#trim)
@@ -54,9 +62,15 @@
 
 
 ### a()
-`html = a( url [, label=prettyUrl ] )`
+`html = a( url [, label=prettyUrl(url) ] )`
 
 Create a simple HTML `<a>` element.
+
+
+### ceil()
+`n = ceil( n )`
+
+Alias for [`math.ceil()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
 
 
 ### chooseExistingFile()
@@ -117,6 +131,12 @@ Alias for [`string.format()`](http://www.lua.org/manual/5.1/manual.html#pdf-stri
 Check if a file exists in the *content* folder.
 
 
+### fileExistsInOutput()
+`bool = fileExistsInOutput( path [, skipRewriting=false ] )`
+
+Check if a file exists in the *output* folder, optionally without the usual rewriting of the path.
+
+
 ### files()
 `paths = files( folder, [ onlyFilenames=false, ] filenamePattern )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] fileExtensionArray )`<br>
@@ -147,6 +167,12 @@ Get the item in the array whose `attribute` is `value`. Returns `nil` if no item
 `items = findAll( array, attribute, value )`
 
 Get all items in the array whose `attribute` is `value`.
+
+
+### floor()
+`n = floor( n )`
+
+Alias for [`math.floor()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
 
 
 ### formatTemplate()
@@ -195,6 +221,22 @@ Remove the extension from a filename. Example:
 local basename = getBasename"blog/my-post.html"
 print(basename) -- "my-post"
 ```
+
+
+### getCompleteOutputPath()
+`pathInCwd = getCompleteOutputPath( path )`
+
+Get the final (possibly rewritten) path for any file path. Example:
+
+```lua
+local path = "/images/dog.png"
+local pathInCwd = getCompleteOutputPath(path)
+print(pathInCwd) -- "output/images/dog.png"
+```
+
+> **Note:** The returned path is relative to current working directory, which is always the site root folder.
+> The LuaWebGen API generally only handle paths relative to the *content* folder - the return value from
+> getCompleteOutputPath() is an exception.
 
 
 ### getExtension()
@@ -270,6 +312,34 @@ local html = b() -- No arguments returns the buffer as a string.
 ```
 
 
+### now()
+`datetime = now( )`
+
+Get the current date and time as a datetime string.
+
+
+### pairsSorted()
+`for key, value in pairsSorted( table ) do`
+
+Like `pairs()`, iterate over the fields of a table, but in alphabetic order of the keys.
+Note that the function does not detect additions or removals of table fields during the iteration.
+
+
+### prettyUrl()
+`text = prettyUrl( url )`
+
+Make a URL look nice for displaying as text. Example:
+
+```lua
+local url   = "https://www.animals.com/dogs/"
+local label = prettyUrl(url) -- "animals.com/dogs"
+
+echof("<a href="%s">%s</a>", url, label)
+```
+
+Also see [a()](#a).
+
+
 ### printf()
 `printf( format, ... )`
 
@@ -331,6 +401,12 @@ Example:
 ```
 
 
+### toDatetime()
+`datetime = toDatetime( time )`
+
+Convert a time number to a [[datetime|Datetime]] string.
+
+
 ### toLua()
 `luaString = toLua( value )`
 
@@ -364,13 +440,11 @@ generateFromTemplate("products/carpets.md", template)
 ### toTime()
 `time = toTime( datetime )`
 
-Convert a *datetime* used in LuaWebGen to a normal time value that standard libraries understand.
-`datetime` must have the format `"YYYY-MM-DD hh:mm:ss"`.
-Example:
+Convert a [[datetime|Datetime]] to a normal time number value that standard libraries understand. Example:
 
 ```lua
-local time = toTime(page.publishDate)
-local publishYear = os.date("%Y", time)
+local time = toTime(page.date)
+local year = os.date("%Y", time)
 ```
 
 
@@ -465,12 +539,15 @@ Prints a big warning message to the console once only. Nothing else happens.
 ## Context-Specific Functions
 
 - [`echo()`](#echo)
+- [`echof()`](#echof)
+- [`echofRaw()`](#echofraw)
 - [`echoRaw()`](#echoraw)
 - [`generateFromTemplate()`](#generatefromtemplate)
 - [`include()`](#include)
 - [`isCurrentUrl()`](#iscurrenturl)
 - [`isCurrentUrlBelow()`](#iscurrenturlbelow)
 - [`outputRaw()`](#outputraw)
+- [`preserveRaw()`](#preserveraw)
 - [`subpages()`](#subpages)
 
 There are currently 3 contexts where code can run:
@@ -492,6 +569,18 @@ Also, see [`echoRaw()`](#echoraw).
 > {{date"%Y"}}
 > {{echo(date"%Y")}}
 > ```
+
+
+### echof()
+`echof( format, ... )`
+
+Short form for `echo(F(format, ...))`.
+
+
+### echofRaw()
+`echofRaw( format, ... )`
+
+Short form for `echoRaw(F(format, ...))`.
 
 
 ### echoRaw()
@@ -570,6 +659,16 @@ Output any data to a file. Available in `config.before()` and `config.after()`. 
 ```lua
 outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
 ```
+
+
+### preserveRaw()
+`preserveRaw( path )`
+
+Prevent a previously [outputted raw file](#outputraw) from being cleaned out after the site generation is done.
+This function makes it possible to not having to call `outputRaw()` every build if you choose to, which could save build time.
+Available in `config.before()` and `config.after()`.
+
+> **Note:** This functionality is automatically used for all raw files in the *content* folder.
 
 
 ### subpages()
