@@ -61,7 +61,7 @@ Include page drafts when building.
 ### --force, -f
 Force-update all.
 This makes LuaWebGen treat all previously outputted files as if they were modified.
-This has the same effect as deleting the `output` folder.
+This has the same effect as deleting the *output* folder.
 
 ### --verbose, -v
 Enable verbose printing in the console.

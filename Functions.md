@@ -404,7 +404,7 @@ Example:
 ### toDatetime()
 `datetime = toDatetime( time )`
 
-Convert a time number to a [[datetime|Datetime]] string.
+Convert a time number to a [datetime](Datetime) string.
 
 
 ### toLua()
@@ -440,7 +440,7 @@ generateFromTemplate("products/carpets.md", template)
 ### toTime()
 `time = toTime( datetime )`
 
-Convert a [[datetime|Datetime]] to a normal time number value that standard libraries understand. Example:
+Convert a [datetime](Datetime) to a normal time number value that standard libraries understand. Example:
 
 ```lua
 local time = toTime(page.date)
@@ -546,6 +546,7 @@ Prints a big warning message to the console once only. Nothing else happens.
 - [`include()`](#include)
 - [`isCurrentUrl()`](#iscurrenturl)
 - [`isCurrentUrlBelow()`](#iscurrenturlbelow)
+- [`lock()`](#lock)
 - [`outputRaw()`](#outputraw)
 - [`preserveRaw()`](#preserveraw)
 - [`subpages()`](#subpages)
@@ -646,10 +647,18 @@ You've reached the end!
 Check if the relative URL of the current page starts with `urlPrefix`. Example:
 
 ```html
-{{local class = isCurrentUrlBelow"/blog/" and "current" or ""}}
+{{local class =  isCurrentUrlBelow"/blog/" and "current" or ""}}
 
 <a href="/blog/" class="{{class}}">Blog</a>
 ```
+
+
+### lock()
+`lock( )`
+
+Prevent further changes to page properties, such as `page.isDraft` and `page.publishDate`.
+This allows the current page to be referenced elsewhere even during it's generation.
+Also see [`config.autoLockPages`](Site-Configuration#autoLockPages).
 
 
 ### outputRaw()
@@ -665,16 +674,18 @@ outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
 `preserveRaw( path )`
 
 Prevent a previously [outputted raw file](#outputraw) from being cleaned out after the site generation is done.
-This function makes it possible to not having to call `outputRaw()` every build if you choose to, which could save build time.
-Available in `config.before()` and `config.after()`.
+This function makes it possible to not having to call `outputRaw()` every time the site builds which could
+decrease build time. Available in `config.before()` and `config.after()`.
 
 > **Note:** This functionality is automatically used for all raw files in the *content* folder.
 
 
 ### subpages()
-`pages = subpages( )`
+`pages = subpages( [ allowCurrentPageToBeIncluded=false ] )`
 
-Recursively get all pages in the current folder and below, sorted by `publishDate`. Intended for index pages. Available in templates. Example:
+Recursively get all pages in the current folder and below, sorted by `page.publishDate`.
+Intended for index pages, but can be used anywhere. Available in templates. Example:
+
 ```markdown
 # Blog Archive
 
@@ -683,8 +694,13 @@ Recursively get all pages in the current folder and below, sorted by `publishDat
 {{end}}
 ```
 
-> **Note:** Two pages in the same folder cannot request all subpages - that would result in
+> **Note:** Two pages in the same folder cannot normally request all subpages - that would result in
 > an infinite loop as LuaWebGen tries to generate all subpages before returning a list of them.
-> You'll have to generate at least one of those two pages in `config.after()`.
+> However, you can solve this by calling [`lock()`](#lock) in all relevant pages,
+> or set [`config.autoLockPages`](Site-Configuration#autoLockPages) to `true`.
+> This will prevent further changes to essential page information (such as `page.isDraft` or `page.publishDate`)
+> and thus allowing the page to be referenced elsewhere even during it's generation.
+>
+> Another possible solution is to generate at least one of those two pages in `config.after()`.
 
 

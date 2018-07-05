@@ -16,6 +16,8 @@ processors        -- Table with file content processors.
 rewriteOutputPath -- See below.
 rewriteExcludes   -- See below.
 
+autoLockPages     -- See below.
+
 before            -- Function that is called before site generation.
 after             -- Function that is called after main site generation.
 validate          -- Function that is called after all tasks are done.
@@ -75,6 +77,11 @@ This is an array of path patterns for files that should not be rewritten by `rew
 -- Exclude topmost .htaccess file.
 config.rewriteExcludes = {"^/%.htaccess$"}
 ```
+
+### autoLockPages
+
+If the value is `true` then [`lock()`](Functions#lock) is called automatically right after the first code block on
+all pages (if the block is located at the very beginning of the file - otherwise, `lock()` will not be called).
 
 ### htaccess.redirect
 If set, then rewrite directives are written into a .htaccess file at the
