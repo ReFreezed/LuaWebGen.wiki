@@ -194,7 +194,7 @@ local template = formatTemplate(
 		Other dogs probably like :thing: too!
 	]],
 	{
-		title = F("%q", "Timmie the Dog"), -- Remember, the title is in the Lua code.
+		title = F("%q", "Timmie the Dog"), -- Remember, :title: is in the code block.
 		thing = "bones",
 	}
 )
@@ -215,7 +215,7 @@ This should be placed in the `<head>` element.
 ### getBasename()
 `basename = getBasename( filename )`
 
-Remove the extension from a filename. Example:
+Get the filename without the extension. Example:
 
 ```lua
 local basename = getBasename"blog/my-post.html"
@@ -236,7 +236,7 @@ print(pathInCwd) -- "output/images/dog.png"
 
 > **Note:** The returned path is relative to current working directory, which is always the site root folder.
 > The LuaWebGen API generally only handle paths relative to the *content* folder - the return value from
-> getCompleteOutputPath() is an exception.
+> `getCompleteOutputPath()` is an exception.
 
 
 ### getExtension()
@@ -315,7 +315,7 @@ local html = b() -- No arguments returns the buffer as a string.
 ### now()
 `datetime = now( )`
 
-Get the current date and time as a datetime string.
+Get the current date and time as a [datetime](Datetime) string.
 
 
 ### pairsSorted()
@@ -337,7 +337,7 @@ local label = prettyUrl(url) -- "animals.com/dogs"
 echof("<a href="%s">%s</a>", url, label)
 ```
 
-Also see [a()](#a).
+Also see [`a()`](#a).
 
 
 ### printf()
@@ -395,9 +395,9 @@ At least one of `thumbWidth` or `thumbHeight` must be a positive number.
 Example:
 
 ```
-{{thumb("/images/gorillaz-fan-art.png", 400, 400, true)}}
-{{thumb("/images/a-big-tree.gif", 512, true)}}
-{{thumb("/images/1000-clown-cars.jpg", 0, 350, false)}}
+{{thumb("/images/gorillaz-fan-art.png", 400, 400, true) -- Max size is 400x400. }}
+{{thumb("/images/a-big-tree.gif", 512, true)            -- Max width is 512.    }}
+{{thumb("/images/1000-clown-cars.jpg", 0, 350, false)   -- Max height is 350.   }}
 ```
 
 
@@ -443,8 +443,8 @@ generateFromTemplate("products/carpets.md", template)
 Convert a [datetime](Datetime) to a normal time number value that standard libraries understand. Example:
 
 ```lua
-local time = toTime(page.date)
-local year = os.date("%Y", time)
+local time = toTime(page.publishDate)
+local publishYear = os.date("%Y", time)
 ```
 
 
@@ -482,8 +482,9 @@ Same as [`url()`](#url) but also prepends `site.baseUrl` to relative URLs, makin
 ### urlExists()
 `urlExists( url )`
 
-Check that files for URLs exist.
-Useful e.g. after moving a bunch of pages (that now should have aliases).
+Check that a file for the URL exists.
+Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
+See [`validateUrls()`](#validateurls) for multiple URL checks.
 Example:
 
 ```lua
@@ -507,10 +508,11 @@ urlize("Hello, big world!") -- "hello-big-world"
 
 
 ### validateUrls()
-`validateUrls( url )`
+`validateUrls( urls )`
 
-Check that files for URLs exist.
-Useful e.g. after moving a bunch of pages (that now should have aliases).
+Check that files for multiple URLs exist, and trigger an error if any don't exist.
+Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
+See [`urlExists()`](#urlexists) for single URL checks.
 Example:
 
 ```lua
@@ -658,7 +660,15 @@ Check if the relative URL of the current page starts with `urlPrefix`. Example:
 
 Prevent further changes to page properties, such as `page.isDraft` and `page.publishDate`.
 This allows the current page to be referenced elsewhere even during it's generation.
-Also see [`config.autoLockPages`](Site-Configuration#autoLockPages).
+Also see [`config.autoLockPages`](Site-Configuration#autolockpages). Example:
+
+```
+{{
+page.title = "Cute Kittens"
+lock()
+page.title = "Sly Turtles" -- Error!
+}}
+```
 
 
 ### outputRaw()
@@ -697,7 +707,7 @@ Intended for index pages, but can be used anywhere. Available in templates. Exam
 > **Note:** Two pages in the same folder cannot normally request all subpages - that would result in
 > an infinite loop as LuaWebGen tries to generate all subpages before returning a list of them.
 > However, you can solve this by calling [`lock()`](#lock) in all relevant pages,
-> or set [`config.autoLockPages`](Site-Configuration#autoLockPages) to `true`.
+> or enable [`config.autoLockPages`](Site-Configuration#autolockpages).
 > This will prevent further changes to essential page information (such as `page.isDraft` or `page.publishDate`)
 > and thus allowing the page to be referenced elsewhere even during it's generation.
 >
