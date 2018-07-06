@@ -31,11 +31,12 @@
 - [`getKeys()`](#getkeys)
 - [`img()`](#img)
 - [`indexOf()`](#indexof)
+- [`ipairsr()`](#ipairsr)
 - [`isAny()`](#isany)
 - [`markdown()`](#markdown)
 - [`max()`](#max)
 - [`min()`](#min)
-- [`newBuffer()`](#newbuffer)
+- [`newStringBuilder()`](#newstringbuilder)
 - [`now()`](#now)
 - [`pairsSorted()`](#pairssorted)
 - [`prettyUrl()`](#prettyurl)
@@ -270,6 +271,12 @@ Create a simple HTML `<img>` element.
 Get the index of a value in an array. Returns `nil` if the value was not found.
 
 
+### ipairsr()
+`for index, value in ipairsr( array ) do`
+
+Iterate backwards through an array.
+
+
 ### isAny()
 `bool = isAny( valueToCompare, value1, value2, ... )`<br>
 `bool = isAny( valueToCompare, arrayOfValues )`
@@ -295,20 +302,20 @@ Alias for [`math.max()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.max)
 Alias for [`math.min()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.min).
 
 
-### newBuffer()
-`buffer = newBuffer( )`
+### newStringBuilder()
+`stringBuilder = newStringBuilder( )`
 
-Create a handy string buffer object, like so:
+Create a handy string builder object, like so:
 
 ```lua
-local b = newBuffer()
+local b = newStringBuilder()
 
 -- Add things.
 b('<img src="icon.png">') -- One argument adds a plain string.
 b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments acts like string.format() .
 
 -- Get the contents.
-local html = b() -- No arguments returns the buffer as a string.
+local html = b() -- No arguments returns the concatenated string.
 ```
 
 

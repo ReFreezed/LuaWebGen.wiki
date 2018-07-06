@@ -89,6 +89,6 @@ top of the *output* folder for all page aliases and redirections.
 If the file already exists then the directives are inserted at the end of the file.
 To control where the directives are inserted, add the following to the line where they should be inserted:
 
-```
+```aconf
 # :webgen.redirections:
 ```

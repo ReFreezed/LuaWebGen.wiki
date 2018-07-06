@@ -33,7 +33,7 @@ Build the website. Also look at the available [build options](#build-options).
 Create a new page with some basic information. Example:
 
 ```batch
-webgen new page blog/first-post.md
+webgen new page "blog/first-post.md"
 ```
 
 ### new site
@@ -42,9 +42,9 @@ webgen new page blog/first-post.md
 Initialize a folder to contain a new site. Example:
 
 ```batch
-webgen new site internetdogs
-cd internetdogs
-webgen new page blog/first-post.md
+webgen new site "internetdogs"
+cd "internetdogs"
+webgen new page "blog/first-post.md"
 webgen build
 ```
 
