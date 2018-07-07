@@ -1,4 +1,5 @@
-Site-specific configurations are stored in `config.lua` in the site root. The file is expected to return a table with any of these fields:
+Site-specific configurations are stored in `config.lua` in the site root.
+The file is expected to return a table with any of these fields:
 
 ```lua
 title             -- See site.title
@@ -22,12 +23,12 @@ before            -- Function that is called before site generation.
 after             -- Function that is called after main site generation.
 validate          -- Function that is called after all tasks are done.
 
-htaccess = {      -- Table with special .htaccess file settings. (Apache server)
-    redirect      -- Flag for using mod_rewrite to redirect URLs.
-}
+htaccess          -- See below.
 ```
 
 All fields are optional.
+
+
 
 ### redirections
 Table of URL redirections, with source URLs as keys and target URLs are values. Example:
@@ -41,8 +42,6 @@ config.redirections = {
 
 Also see [page.aliases](Objects#pagealiases) for page-level redirections (which work the same way),
 and [htaccess.redirect](#htaccessredirect) if you're on an Apache server.
-
-> **Note:** Queries are not yet supported for the source URLs.
 
 ### rewriteOutputPath
 Use this to control where files are written inside the *output* folder.
@@ -83,12 +82,43 @@ config.rewriteExcludes = {"^/%.htaccess$"}
 If the value is `true` then [`lock()`](Functions#lock) is called automatically right after the first code block on
 all pages (if the block is located at the very beginning of the file - otherwise, `lock()` will not be called).
 
+
+
+## htaccess
+This is a table with special Apache server *.htaccess* file settings.
+If this field is set then a *.htaccess* is automatically created at the top of the *output* folder.
+If the file already exists then new directives are appended to the end of the file, unless otherwise noted.
+The table can have any of these fields:
+
+```lua
+errors   -- Table with HTTP error documents.
+redirect -- Flag for using mod_rewrite to redirect URLs.
+www      -- Flag for whether mod_rewrite should add or remove www from request URLs.
+```
+
+### htaccess.errors
+Table with [HTTP error codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) as keys and documents as values.
+Writes [ErrorDocument](https://httpd.apache.org/docs/2.2/mod/core.html#errordocument) directives.
+Example:
+
+```lua
+config.htaccess.errors = {
+	[404] = "/error/404/",
+	[500] = "/error/internal-server/",
+}
+```
+
 ### htaccess.redirect
-If set, then rewrite directives are written into a .htaccess file at the
-top of the *output* folder for all page aliases and redirections.
-If the file already exists then the directives are inserted at the end of the file.
+If set, then [rewrite directives](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html)
+are added for all page aliases and redirections.
 To control where the directives are inserted, add the following to the line where they should be inserted:
 
 ```aconf
-# :webgen.redirections:
+# :webgen.rewriting:
 ```
+
+### htaccess.www
+If `false` then `"www."` is removed if present. If `true` then `"www."` is added if missing.
+Uses [mod_rewrite](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html).
+
+

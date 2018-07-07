@@ -311,8 +311,9 @@ Create a handy string builder object, like so:
 local b = newStringBuilder()
 
 -- Add things.
-b('<img src="icon.png">') -- One argument adds a plain string.
-b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments acts like string.format() .
+b('<img src="icon.png">') -- One argument adds a plain value.
+b(42) -- The one argument can be any value.
+b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments act like string.format() .
 
 -- Get the contents.
 local html = b() -- No arguments returns the concatenated string.

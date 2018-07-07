@@ -32,9 +32,11 @@ The title of the website.
 
 
 ### page.aliases
-A list of slugs that point to previous locations of the current page. Example:
+A list of URLs that point to previous locations of the current page. Example:
+
 ```
 {{
+-- new-improved-page.md
 page.title   = "New Improved Page"
 page.aliases = {"/my-page/", "/some-archived-page/"}
 }}
