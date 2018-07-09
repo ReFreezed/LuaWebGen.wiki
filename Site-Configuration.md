@@ -3,7 +3,7 @@ The file is expected to return a table with any of these fields:
 
 ```lua
 title             -- See site.title
-baseUrl           -- See site.baseUrl
+baseUrl           -- Required. See site.baseUrl
 languageCode      -- See site.languageCode
 defaultLayout     -- See site.defaultLayout
 
@@ -26,7 +26,7 @@ validate          -- Function that is called after all tasks are done.
 htaccess          -- See below.
 ```
 
-All fields are optional.
+All fields except `baseUrl` are optional.
 
 
 
@@ -91,9 +91,10 @@ If the file already exists then new directives are appended to the end of the fi
 The table can have any of these fields:
 
 ```lua
-errors   -- Table with HTTP error documents.
-redirect -- Flag for using mod_rewrite to redirect URLs.
-www      -- Flag for whether mod_rewrite should add or remove www from request URLs.
+errors    -- Table with HTTP error documents.
+noIndexes -- Flag for disabling automatic directory listings.
+redirect  -- Flag for using mod_rewrite to redirect URLs.
+www       -- Flag for whether mod_rewrite should add or remove www from request URLs.
 ```
 
 ### htaccess.errors
@@ -108,6 +109,16 @@ config.htaccess.errors = {
 }
 ```
 
+> **Note:** Specified document pages are automatically marked as [special](Objects#pageisspecial).
+
+### htaccess.noIndexes
+This flag disables [automatic directory listings](https://wiki.apache.org/httpd/DirectoryListings#Directory_Listings).
+It adds this directive:
+
+```aconf
+Options -Indexes
+```
+
 ### htaccess.redirect
 If set, then [rewrite directives](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html)
 are added for all page aliases and redirections.
@@ -118,7 +129,7 @@ To control where the directives are inserted, add the following to the line wher
 ```
 
 ### htaccess.www
-If `false` then `"www."` is removed if present. If `true` then `"www."` is added if missing.
+If set then `"www."` is either added or removed depending on what format is used in `config.baseUrl`.
 Uses [mod_rewrite](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html).
 
 
