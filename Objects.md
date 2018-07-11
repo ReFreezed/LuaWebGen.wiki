@@ -7,8 +7,7 @@
 
 
 ## `site`
-
-These values can be configured in `config.lua`.
+These values can be configured in [`config.lua`](Site-Configuration).
 
 
 ### site.baseUrl

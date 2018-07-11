@@ -563,9 +563,9 @@ Prints a big warning message to the console once only. Nothing else happens.
 
 There are currently 3 contexts where code can run:
 
-- Templates (HTML, markdown and CSS files)
-- Config (`config.before()` and `config.after()`)
-- Validation (`config.validate()`)
+- Templates ([HTML, markdown and CSS files](Site-Configuration#types))
+- Config ([`config.before()`](Site-Configuration#before) and [`config.after()`](Site-Configuration#after))
+- Validation ([`config.validate()`](Site-Configuration#validate))
 
 
 ### echo()

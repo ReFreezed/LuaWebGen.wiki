@@ -19,8 +19,8 @@ Extra spaces are fine.
 {{  end  }}
 ```
 
-### for / fori
 
+### for / fori
 Several versions of a simplified `for` statement:
 
 ```markdown
@@ -40,3 +40,4 @@ Several versions of a simplified `for` statement:
 - {{i}}: {{it.name}}
 {{end}}
 ```
+

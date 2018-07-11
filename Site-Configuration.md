@@ -1,37 +1,43 @@
 Site-specific configurations are stored in `config.lua` in the site root.
 The file is expected to return a table with any of these fields:
 
-```lua
-title             -- See site.title
-baseUrl           -- Required. See site.baseUrl
-languageCode      -- See site.languageCode
-defaultLayout     -- See site.defaultLayout
+- `title` (see [`site`](Objects#sitetitle))
+- `baseUrl` (required, see [`site`](Objects#sitebaseurl))
+- `languageCode` (see [`site`](Objects#sitelanguagecode))
+- `defaultLayout` (see [`site`](Objects#sitedefaultlayout))
 
-redirections      -- Table with source URLs as keys and target URLs are values.
 
-ignoreFiles       -- Array of filename patterns to exclude from site generation.
-ignoreFolders     -- Array of folder name patterns to exclude from site generation.
+- [`redirections`](#redirections)
 
-processors        -- Table with file content processors.
 
-rewriteOutputPath -- See below.
-rewriteExcludes   -- See below.
+- [`ignoreFiles`](#ignorefiles)
+- [`ignoreFolders`](#ignorefolders)
 
-autoLockPages     -- See below.
 
-before            -- Function that is called before site generation.
-after             -- Function that is called after main site generation.
-validate          -- Function that is called after all tasks are done.
+- [`types`](#types)
+- [`processors`](#processors)
 
-htaccess          -- See below.
-```
 
-All fields except `baseUrl` are optional.
+- [`rewriteOutputPath`](#rewriteoutputpath)
+- [`rewriteExcludes`](#rewriteexcludes)
+
+
+- [`autoLockPages`](#autolockpages)
+
+
+- [`before`](#before)
+- [`after`](#after)
+- [`validate`](#validate)
+
+
+- [`htaccess`](#htaccess)
+
+---
 
 
 
 ### redirections
-Table of URL redirections, with source URLs as keys and target URLs are values. Example:
+Table of URL redirections, with source URLs as keys and target URLs as values. Example:
 
 ```lua
 config.redirections = {
@@ -40,8 +46,48 @@ config.redirections = {
 }
 ```
 
-Also see [page.aliases](Objects#pagealiases) for page-level redirections (which work the same way),
-and [htaccess.redirect](#htaccessredirect) if you're on an Apache server.
+Also see [`page.aliases`](Objects#pagealiases) for page-level redirections (which work the same way),
+and [`htaccess.redirect`](#htaccessredirect) if you're on an Apache server.
+
+
+### ignoreFiles
+Array of filename patterns to exclude from site generation.
+
+
+### ignoreFolders
+Array of folder name patterns to exclude from site generation.
+
+
+### types
+Table of template file types, with file extensions as keys and file types as values.
+Valid types are `"markdown"`, `"html"` and `"othertemplate"`.
+
+`"markdown"` and `"html"` templates are considered to be actual pages ([`page.isPage`](Objects#page) is `true`).
+
+```lua
+-- Default table:
+config.types = {
+	["md"]   = "markdown",
+	["html"] = "html",
+	["css"]  = "othertemplate",
+}
+```
+
+If you e.g. don't want CSS files to be treated as templates you can simply omit the `"css"` line above.
+
+
+### processors
+Table with file content processors, with file extensions as keys and functions as values.
+All files pass through these before being written to the *output* folder.
+Example:
+
+```lua
+config.processors["css"] = function(css)
+	css = css:gsub("/%*.-%*/", "") -- Remove comments.
+	return css
+end
+```
+
 
 ### rewriteOutputPath
 Use this to control where files are written inside the *output* folder.
@@ -70,6 +116,7 @@ end
 
 The default value for `rewriteOutputPath` is `"%s"`
 
+
 ### rewriteExcludes
 This is an array of path patterns for files that should not be rewritten by `rewriteOutputPath`. Example:
 ```lua
@@ -77,10 +124,22 @@ This is an array of path patterns for files that should not be rewritten by `rew
 config.rewriteExcludes = {"^/%.htaccess$"}
 ```
 
-### autoLockPages
 
+### autoLockPages
 If the value is `true` then [`lock()`](Functions#lock) is called automatically right after the first code block on
 all pages (if the block is located at the very beginning of the file - otherwise, `lock()` will not be called).
+
+
+### before
+Function that is called before site generation.
+
+
+### after
+Function that is called after main site generation.
+
+
+### validate
+Function that is called after all tasks are done.
 
 
 
@@ -97,6 +156,7 @@ redirect  -- Flag for using mod_rewrite to redirect URLs.
 www       -- Flag for whether mod_rewrite should add or remove www from request URLs.
 ```
 
+
 ### htaccess.errors
 Table with [HTTP error codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) as keys and documents as values.
 Writes [ErrorDocument](https://httpd.apache.org/docs/2.2/mod/core.html#errordocument) directives.
@@ -111,6 +171,7 @@ config.htaccess.errors = {
 
 > **Note:** Specified document pages are automatically marked as [special](Objects#pageisspecial).
 
+
 ### htaccess.noIndexes
 This flag disables [automatic directory listings](https://wiki.apache.org/httpd/DirectoryListings#Directory_Listings).
 It adds this directive:
@@ -118,6 +179,7 @@ It adds this directive:
 ```aconf
 Options -Indexes
 ```
+
 
 ### htaccess.redirect
 If set, then [rewrite directives](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html)
@@ -127,6 +189,7 @@ To control where the directives are inserted, add the following to the line wher
 ```aconf
 # :webgen.rewriting:
 ```
+
 
 ### htaccess.www
 If set then `"www."` is either added or removed depending on what format is used in `config.baseUrl`.
