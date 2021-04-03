@@ -349,7 +349,7 @@ Make a URL look nice for displaying as text. Example:
 local url   = "https://www.animals.com/dogs/"
 local label = prettyUrl(url) -- "animals.com/dogs"
 
-echof("<a href="%s">%s</a>", url, label)
+echof('<a href="%s">%s</a>', url, label)
 ```
 
 Also see [`a()`](#a).
