@@ -1,17 +1,14 @@
 To use LuaWebGen, navigate to your site's root folder and run this from the command line:
 
 ```batch
-lua "path/to/LuaWebGen/main.lua" some_command [options]
+webgen command [options]
 ```
 
-In Windows you can optionally add the `bin` folder to your [`PATH`](https://www.computerhope.com/issues/ch000549.htm)
-and take advantage of `webgen.exe`:
+or, in the universal version:
 
 ```batch
-webgen some_command [options]
+lua path/to/webgen.lua command [options]
 ```
-
-Much nicer! The rest of the documentation will use this format.
 
 - [Commands](#commands)
 - [Build Options](#build-options)
@@ -28,7 +25,7 @@ Much nicer! The rest of the documentation will use this format.
 Build the website. Also look at the available [build options](#build-options).
 
 ### new page
-`webgen new page "page_path"`
+`webgen new page <pagePath>`
 
 Create a new page with some basic information. Example:
 
@@ -37,13 +34,13 @@ webgen new page "blog/first-post.md"
 ```
 
 ### new site
-`webgen new site "folder_name"`
+`webgen new site <folderName>`
 
 Initialize a folder to contain a new site. Example:
 
 ```batch
-webgen new site "internetdogs"
-cd "internetdogs"
+webgen new site "internet-dogs"
+cd "internet-dogs"
 webgen new page "blog/first-post.md"
 webgen build
 ```
@@ -64,6 +61,6 @@ This makes LuaWebGen treat all previously outputted files as if they were modifi
 This has the same effect as deleting the *output* folder.
 
 ### --verbose, -v
-Enable verbose printing in the console.
+Enable verbose printing to the console.
 
 
