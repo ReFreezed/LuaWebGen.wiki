@@ -256,7 +256,7 @@ Get the filename part of a path.
 ### getImageDimensions
 `width, height = getImageDimensions( path )`
 
-Get the width and height of an image. Returns nil and a message on error.
+Get the width and height of an image. Returns **nil** and a message on error.
 
 
 ### getKeys
