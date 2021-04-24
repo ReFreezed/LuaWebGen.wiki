@@ -1,36 +1,22 @@
 Site-specific configurations are stored in `config.lua` in the site root.
 The file is expected to return a table with any of these fields:
 
-- `title` (see [`site`](Objects#sitetitle))
-- `baseUrl` (required, see [`site`](Objects#sitebaseurl))
-- `languageCode` (see [`site`](Objects#sitelanguagecode))
-- `defaultLayout` (see [`site`](Objects#sitedefaultlayout))
-
-
-- [`redirections`](#redirections)
-
-
-- [`ignoreFiles`](#ignorefiles)
-- [`ignoreFolders`](#ignorefolders)
-
-
-- [`types`](#types)
-- [`processors`](#processors)
-
-
-- [`rewriteOutputPath`](#rewriteoutputpath)
-- [`rewriteExcludes`](#rewriteexcludes)
-
-
-- [`autoLockPages`](#autolockpages)
-
-
-- [`before`](#before)
-- [`after`](#after)
-- [`validate`](#validate)
-
-
-- [`htaccess`](#htaccess)
+- title (see [site](Objects#sitetitle))
+- baseUrl (required, see [site](Objects#sitebaseurl))
+- languageCode (see [site](Objects#sitelanguagecode))
+- defaultLayout (see [site](Objects#sitedefaultlayout))
+- [redirections](#redirections)
+- [ignoreFiles](#ignorefiles)
+- [ignoreFolders](#ignorefolders)
+- [types](#types)
+- [processors](#processors)
+- [rewriteOutputPath](#rewriteoutputpath)
+- [rewriteExcludes](#rewriteexcludes)
+- [autoLockPages](#autolockpages)
+- [before](#before)
+- [after](#after)
+- [validate](#validate)
+- [htaccess](#htaccess)
 
 ---
 
@@ -46,8 +32,8 @@ config.redirections = {
 }
 ```
 
-Also see [`page.aliases`](Objects#pagealiases) for page-level redirections (which work the same way),
-and [`htaccess.redirect`](#htaccessredirect) if you're on an Apache server.
+Also see [page.aliases](Objects#pagealiases) for page-level redirections (which work the same way),
+and [htaccess.redirect](#htaccessredirect) if you're on an Apache server.
 
 
 ### ignoreFiles
@@ -62,7 +48,7 @@ Array of folder name patterns to exclude from site generation.
 Table of template file types, with file extensions as keys and file types as values.
 Valid types are `"markdown"`, `"html"` and `"othertemplate"`.
 
-`"markdown"` and `"html"` templates are considered to be actual pages ([`page.isPage`](Objects#page) is `true`).
+`"markdown"` and `"html"` templates are considered to be actual pages ([page.isPage](Objects#page) is **true**).
 
 ```lua
 -- Default table:
@@ -96,6 +82,7 @@ Example usage of `rewriteOutputPath` is to use it together with URL rewriting on
 Most people should ignore this configuration entirely.
 
 If the value is a string then it's used as format for the path. Example:
+
 ```lua
 config.rewriteOutputPath = "/subfolder%s" -- %s is the original path.
 -- "content/index.html"   is written to "output/subfolder/index.html"
@@ -104,6 +91,7 @@ config.rewriteOutputPath = "/subfolder%s" -- %s is the original path.
 ```
 
 If the value is a function then the function is expected to return the rewritten path. Example:
+
 ```lua
 config.rewriteOutputPath = function(path)
 	-- Put .css and .js files in a subfolder.
@@ -118,7 +106,8 @@ The default value for `rewriteOutputPath` is `"%s"`
 
 
 ### rewriteExcludes
-This is an array of path patterns for files that should not be rewritten by `rewriteOutputPath`. Example:
+This is an array of path patterns for files that should not be rewritten by [rewriteOutputPath](#rewriteoutputpath). Example:
+
 ```lua
 -- Exclude topmost .htaccess file.
 config.rewriteExcludes = {"^/%.htaccess$"}
@@ -126,7 +115,7 @@ config.rewriteExcludes = {"^/%.htaccess$"}
 
 
 ### autoLockPages
-If the value is `true` then [`lock()`](Functions#lock) is called automatically right after the first code block on
+If the value is **true** then [lock()](Functions#lock) is called automatically right after the first code block on
 all pages (if the block is located at the very beginning of the file - otherwise, `lock()` will not be called).
 
 

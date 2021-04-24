@@ -49,18 +49,26 @@ webgen build
 
 ## Build Options
 
-### --autobuild, -a
+### --autobuild
+`--autobuild` or `-a`
+
 Auto-build website when changes are detected. This makes LuaWebGen run until you press `Ctrl`+`C` in the command prompt.
 
-### --drafts, -d
+### --drafts
+`--drafts` or `-d`
+
 Include page drafts when building.
 
-### --force, -f
+### --force
+`--force` or `-f`
+
 Force-update all.
 This makes LuaWebGen treat all previously outputted files as if they were modified.
 This has the same effect as deleting the *output* folder.
 
-### --verbose, -v
+### --verbose
+`--verbose` or `-v`
+
 Enable verbose printing to the console.
 
 

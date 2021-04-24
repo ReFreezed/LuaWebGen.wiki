@@ -5,7 +5,7 @@ Welcome to the LuaWebGen documentation. See the sidebar for all topics.
 ## Notes
 
 You can use any standard Lua library normally in your code, like `io` and `os`
-(including <abbr title="LuaFileSystem">`lfs`</abbr>, and `socket` if it's installed).
+(including <abbr title="LuaFileSystem">`lfs`</abbr>).
 
 You cannot add you own globals directly - use the *scripts* folder to define
 global functions, and the *data* folder to store globally accessible data. The

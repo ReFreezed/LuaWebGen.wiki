@@ -7,89 +7,89 @@
 
 ## Utility Functions
 
-- [`a()`](#a)
-- [`ceil()`](#ceil)
-- [`chooseExistingFile()`](#chooseexistingfile)
-- [`chooseExistingImage()`](#chooseexistingimage)
-- [`cssPrefix()`](#cssprefix)
-- [`date()`](#date)
-- [`entities()`](#entities)
-- [`errorf()`](#errorf)
-- [`F()`](#f)
-- [`fileExists()`](#fileexists)
-- [`fileExistsInOutput()`](#fileexistsinoutput)
-- [`files()`](#files)
-- [`find()`](#find)
-- [`findAll()`](#findall)
-- [`floor()`](#floor)
-- [`formatTemplate()`](#formattemplate)
-- [`generatorMeta()`](#generatormeta)
-- [`getBasename()`](#getbasename)
-- [`getCompleteOutputPath()`](#getcompleteoutputpath)
-- [`getExtension()`](#getextension)
-- [`getFilename()`](#getfilename)
-- [`getImageDimensions()`](#getimagedimensions)
-- [`getKeys()`](#getkeys)
-- [`img()`](#img)
-- [`indexOf()`](#indexof)
-- [`ipairsr()`](#ipairsr)
-- [`isAny()`](#isany)
-- [`markdown()`](#markdown)
-- [`max()`](#max)
-- [`min()`](#min)
-- [`newStringBuilder()`](#newstringbuilder)
-- [`now()`](#now)
-- [`pairsSorted()`](#pairssorted)
-- [`prettyUrl()`](#prettyurl)
-- [`printf()`](#printf)
-- [`printfOnce()`](#printfonce)
-- [`printOnce()`](#printonce)
-- [`removeItem()`](#removeitem)
-- [`round()`](#round)
-- [`sortNatural()`](#sortnatural)
-- [`split()`](#split)
-- [`thumb()`](#thumb)
-- [`toDatetime()`](#todatetime)
-- [`toLua()`](#tolua)
-- [`toTime()`](#totime)
-- [`trim()`](#trim)
-- [`trimNewlines()`](#trimnewlines)
-- [`url()`](#url)
-- [`urlAbs()`](#urlabs)
-- [`urlExists()`](#urlexists)
-- [`urlize()`](#urlize)
-- [`validateUrls()`](#validateurls)
-- [`warning()`](#warning)
-- [`warningOnce()`](#warningonce)
+- [a](#a)
+- [ceil](#ceil)
+- [chooseExistingFile](#chooseexistingfile)
+- [chooseExistingImage](#chooseexistingimage)
+- [cssPrefix](#cssprefix)
+- [date](#date)
+- [entities](#entities)
+- [errorf](#errorf)
+- [F](#f)
+- [fileExists](#fileexists)
+- [fileExistsInOutput](#fileexistsinoutput)
+- [files](#files)
+- [find](#find)
+- [findAll](#findall)
+- [floor](#floor)
+- [formatTemplate](#formattemplate)
+- [generatorMeta](#generatormeta)
+- [getBasename](#getbasename)
+- [getCompleteOutputPath](#getcompleteoutputpath)
+- [getExtension](#getextension)
+- [getFilename](#getfilename)
+- [getImageDimensions](#getimagedimensions)
+- [getKeys](#getkeys)
+- [img](#img)
+- [indexOf](#indexof)
+- [ipairsr](#ipairsr)
+- [isAny](#isany)
+- [markdown](#markdown)
+- [max](#max)
+- [min](#min)
+- [newStringBuilder](#newstringbuilder)
+- [now](#now)
+- [pairsSorted](#pairssorted)
+- [prettyUrl](#prettyurl)
+- [printf](#printf)
+- [printfOnce](#printfonce)
+- [printOnce](#printonce)
+- [removeItem](#removeitem)
+- [round](#round)
+- [sortNatural](#sortnatural)
+- [split](#split)
+- [thumb](#thumb)
+- [toDatetime](#todatetime)
+- [toLua](#tolua)
+- [toTime](#totime)
+- [trim](#trim)
+- [trimNewlines](#trimnewlines)
+- [url](#url)
+- [urlAbs](#urlabs)
+- [urlExists](#urlexists)
+- [urlize](#urlize)
+- [validateUrls](#validateurls)
+- [warning](#warning)
+- [warningOnce](#warningonce)
 
 
-### a()
+### a
 `html = a( url [, label=prettyUrl(url) ] )`
 
 Create a simple HTML `<a>` element.
 
 
-### ceil()
+### ceil
 `n = ceil( n )`
 
-Alias for [`math.ceil()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
+Alias for [math.ceil()](http://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
 
 
-### chooseExistingFile()
+### chooseExistingFile
 `path = chooseExistingFile( pathWithoutExtension, extensions )`
 
-Return the path of an existing file with any of the specified extensions. Returns `nil` if no file exists.
+Return the path of an existing file with any of the specified extensions. Returns **nil** if no file exists.
 
 
-### chooseExistingImage()
+### chooseExistingImage
 `path = chooseExistingImage( pathWithoutExtension )`
 
-Return the path of an existing image file with any of the specified extensions. Returns `nil` if no image file exists.
+Return the path of an existing image file with any of the specified extensions. Returns **nil** if no image file exists.
 
 Short form for `chooseExistingFile(pathWithoutExtension, IMAGE_EXTENSIONS)`.
 
 
-### cssPrefix()
+### cssPrefix
 `css = cssPrefix( property, value )`
 
 Quick and dirty way of adding vendor-specific prefixes to a CSS property. Example:
@@ -100,20 +100,20 @@ local css = cssPrefix("flex", "auto")
 ```
 
 
-### date()
+### date
 `string = date( format [, time=now ] )`
 
-Alias for [`os.date()`](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
+Alias for [os.date()](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
 (See the [C docs for date format](http://www.cplusplus.com/reference/ctime/strftime/).)
 
 
-### entities()
+### entities
 `html = entities( text )`
 
 Encode HTML entities, e.g. `<` to `&lt;`.
 
 
-### errorf()
+### errorf
 `errorf( [ level=1, ] format, ... )`
 
 Trigger an error with a formatted message.
@@ -121,25 +121,25 @@ Trigger an error with a formatted message.
 Short form for `error(F(format, ...), level)`.
 
 
-### F()
+### F
 `string = F( format, ... )`
 
-Alias for [`string.format()`](http://www.lua.org/manual/5.1/manual.html#pdf-string.format).
+Alias for [string.format()](http://www.lua.org/manual/5.1/manual.html#pdf-string.format).
 
 
-### fileExists()
+### fileExists
 `bool = fileExists( path )`
 
 Check if a file exists in the *content* folder.
 
 
-### fileExistsInOutput()
+### fileExistsInOutput
 `bool = fileExistsInOutput( path [, skipRewriting=false ] )`
 
 Check if a file exists in the *output* folder, optionally without the usual rewriting of the path.
 
 
-### files()
+### files
 `paths = files( folder, [ onlyFilenames=false, ] filenamePattern )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] fileExtensionArray )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] filterFunction )`
@@ -159,28 +159,28 @@ local dogPaths    = files("/animal-files", dogFilter)
 ```
 
 
-### find()
+### find
 `item, index = find( array, attribute, value )`
 
-Get the item in the array whose `attribute` is `value`. Returns `nil` if no item is found.
+Get the item in the array whose `attribute` is `value`. Returns **nil** if no item is found.
 
 
-### findAll()
+### findAll
 `items = findAll( array, attribute, value )`
 
 Get all items in the array whose `attribute` is `value`.
 
 
-### floor()
+### floor
 `n = floor( n )`
 
-Alias for [`math.floor()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
+Alias for [math.floor()](http://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
 
 
-### formatTemplate()
+### formatTemplate
 `template = formatTemplate( format, valueTable )`
 
-Quick and dirty formatting of a template, presumably before using `generateFromTemplate()`.
+Quick and dirty formatting of a template, presumably before using [generateFromTemplate()](#generatefromtemplate).
 This replaces all instances of `:key:` with the corresponding field from `valueTable`.
 Example:
 
@@ -203,18 +203,18 @@ local template = formatTemplate(
 generateFromTemplate("dogs/info.md", template)
 ```
 
-Also see [`toLua()`](#tolua).
+Also see [toLua()](#tolua).
 
 
-### generatorMeta()
+### generatorMeta
 `html = generatorMeta( [ hideVersion=false ] )`
 
 Generate HTML generator meta tag (e.g. `<meta name="generator" content="LuaWebGen 1.0.0">`).
-This tag makes it possible to track how many websites use this generator, which is cool.
+This tag makes it possible to track how many websites use this generator, which is cool!
 This should be placed in the `<head>` element.
 
 
-### getBasename()
+### getBasename
 `basename = getBasename( filename )`
 
 Get the filename without the extension. Example:
@@ -225,7 +225,7 @@ print(basename) -- "my-post"
 ```
 
 
-### getCompleteOutputPath()
+### getCompleteOutputPath
 `pathInCwd = getCompleteOutputPath( path )`
 
 Get the final (possibly rewritten) path for any file path. Example:
@@ -241,75 +241,75 @@ print(pathInCwd) -- "output/images/dog.png"
 > `getCompleteOutputPath()` is an exception.
 
 
-### getExtension()
+### getExtension
 `extension = getExtension( path )`
 
 Get the extension part of a path or filename.
 
 
-### getFilename()
+### getFilename
 `filename = getFilename( path )`
 
 Get the filename part of a path.
 
 
-### getImageDimensions()
+### getImageDimensions
 `width, height = getImageDimensions( path )`
 
 Get the width and height of an image. Returns nil and a message on error.
 
 
-### getKeys()
+### getKeys
 `keys = getKeys( table )`
 
 Get the keys from a table.
 
 
-### img()
+### img
 `html = img( url [, alt="", title ] )`<br>
 `html = img( url [, alt="", useAltAsTitle=false ] )`
 
 Create a simple HTML `<img>` element.
 
 
-### indexOf()
+### indexOf
 `index = indexOf( array, value )`
 
-Get the index of a value in an array. Returns `nil` if the value was not found.
+Get the index of a value in an array. Returns **nil** if the value was not found.
 
 
-### ipairsr()
+### ipairsr
 `for index, value in ipairsr( array ) do`
 
 Iterate backwards through an array.
 
 
-### isAny()
+### isAny
 `bool = isAny( valueToCompare, value1, value2, ... )`<br>
 `bool = isAny( valueToCompare, arrayOfValues )`
 
 Compare a value against a set of values.
 
 
-### markdown()
+### markdown
 `html = markdown( markdownText )`
 
 Convert markdown to HTML.
 
 
-### max()
+### max
 `n = max( n1, n2, ... )`
 
-Alias for [`math.max()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.max).
+Alias for [math.max()](http://www.lua.org/manual/5.1/manual.html#pdf-math.max).
 
 
-### min()
+### min
 `n = min( n1, n2, ... )`
 
-Alias for [`math.min()`](http://www.lua.org/manual/5.1/manual.html#pdf-math.min).
+Alias for [math.min()](http://www.lua.org/manual/5.1/manual.html#pdf-math.min).
 
 
-### newStringBuilder()
+### newStringBuilder
 `stringBuilder = newStringBuilder( )`
 
 Create a handy string builder object, like so:
@@ -327,20 +327,20 @@ local html = b() -- No arguments returns the concatenated string.
 ```
 
 
-### now()
+### now
 `datetime = now( )`
 
 Get the current date and time as a [datetime](Datetime) string.
 
 
-### pairsSorted()
+### pairsSorted
 `for key, value in pairsSorted( table ) do`
 
-Like `pairs()`, iterate over the fields of a table, but in alphabetic order of the keys.
+Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table, but in alphabetic order of the keys.
 Note that the function does not detect additions or removals of table fields during the iteration.
 
 
-### prettyUrl()
+### prettyUrl
 `text = prettyUrl( url )`
 
 Make a URL look nice for displaying as text. Example:
@@ -352,47 +352,47 @@ local label = prettyUrl(url) -- "animals.com/dogs"
 echof('<a href="%s">%s</a>', url, label)
 ```
 
-Also see [`a()`](#a).
+Also see [a()](#a).
 
 
-### printf()
+### printf
 `printf( format, ... )`
 
 Short form for `print(F(format, ...))`.
 
 
-### printfOnce()
+### printfOnce
 `printfOnce( format, ... )`
 
 Print a formatted message only once. Meant for preventing too much spam in the console/log.
 
 
-### printOnce()
+### printOnce
 `printOnce( ... )`
 
 Print value(s) only once. Meant for preventing too much spam in the console/log.
 
 
-### removeItem()
+### removeItem
 `removeItem( array, value1, ... )`
 
 Remove one or more values from an array. Does not remove duplicate values.
 
 
-### round()
+### round
 `number = round( number )`
 
 Round a number.
 
 
-### sortNatural()
+### sortNatural
 `array = sortNatural( array [, attribute ] )`
 
 [Naturally sort](https://en.wikipedia.org/wiki/Natural_sort_order) an array of strings.
 If the array contains tables you can sort by a specific *attribute* instead.
 
 
-### split()
+### split
 `parts = split( string, separatorPattern [, startIndex=1, plain=false ] )`
 
 Split a string by a pattern. Example:
@@ -402,7 +402,7 @@ local dogs = split("Fido,Grumpy,The Destroyer", ",")
 ```
 
 
-### thumb()
+### thumb
 `html = thumb( imagePath, thumbWidth [, thumbHeight ] [, isLink=false ] )`
 
 Create a thumbnail from an image.
@@ -416,13 +416,13 @@ Example:
 ```
 
 
-### toDatetime()
+### toDatetime
 `datetime = toDatetime( time )`
 
 Convert a time number to a [datetime](Datetime) string.
 
 
-### toLua()
+### toLua
 `luaString = toLua( value )`
 
 Convert any value to Lua code. Useful e.g. when sending tables to layouts. Example:
@@ -452,7 +452,7 @@ generateFromTemplate("products/carpets.md", template)
 ```
 
 
-### toTime()
+### toTime
 `time = toTime( datetime )`
 
 Convert a [datetime](Datetime) to a normal time number value that standard libraries understand. Example:
@@ -463,43 +463,43 @@ local publishYear = os.date("%Y", time)
 ```
 
 
-### trim()
+### trim
 `string = trim( string )`
 
 Remove surrounding whitespace from a string.
 
 
-### trimNewlines()
+### trimNewlines
 `string = trimNewlines( string )`
 
 Remove surrounding newlines from a string.
 
 
-### url()
+### url
 `encodedString = url( urlString )`
 
 Percent-encode a URL (spaces become `%20` etc.).
 
 > **Note:** `url()` does not encode HTML entities, like ampersand, thus does not produce valid HTML:
 > ```lua
-> local src = url"/thumb.php?size=200&name=Hello world!"
-> local html = F('<img src="%s">', src) -- Incorrect.
+> local src  = url"/thumb.php?size=200&name=Hello world!"
 > local html = F('<img src="%s">', entities(src)) -- Correct.
+> local html = F('<img src="%s">', src) -- Incorrect.
 > ```
 
 
-### urlAbs()
+### urlAbs
 `encodedString = urlAbs( urlString )`
 
-Same as [`url()`](#url) but also prepends `site.baseUrl` to relative URLs, making them absolute.
+Same as [url()](#url) but also prepends [site.baseUrl](Objects#sitebaseurl) to relative URLs, making them absolute.
 
 
-### urlExists()
+### urlExists
 `urlExists( url )`
 
 Check that a file for the URL exists.
 Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
-See [`validateUrls()`](#validateurls) for multiple URL checks.
+See [validateUrls()](#validateurls) for multiple URL checks.
 Example:
 
 ```lua
@@ -512,7 +512,7 @@ end
 ```
 
 
-### urlize()
+### urlize
 `urlPart = urlize( string )`
 
 Make a string look like a URL. Useful e.g. when converting page titles to URL slugs.
@@ -522,12 +522,12 @@ urlize("Hello, big world!") -- "hello-big-world"
 ```
 
 
-### validateUrls()
+### validateUrls
 `validateUrls( urls )`
 
 Check that files for multiple URLs exist, and trigger an error if any don't exist.
 Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
-See [`urlExists()`](#urlexists) for single URL checks.
+See [urlExists()](#urlexists) for single URL checks.
 Example:
 
 ```lua
@@ -540,13 +540,13 @@ end
 ```
 
 
-### warning()
+### warning
 `warning( message )`
 
 Prints a big warning message to the console. Nothing else happens.
 
 
-### warningOnce()
+### warningOnce
 `warningOnce( message )`
 
 Prints a big warning message to the console once only. Nothing else happens.
@@ -555,31 +555,31 @@ Prints a big warning message to the console once only. Nothing else happens.
 
 ## Context-Specific Functions
 
-- [`echo()`](#echo)
-- [`echof()`](#echof)
-- [`echofRaw()`](#echofraw)
-- [`echoRaw()`](#echoraw)
-- [`generateFromTemplate()`](#generatefromtemplate)
-- [`include()`](#include)
-- [`isCurrentUrl()`](#iscurrenturl)
-- [`isCurrentUrlBelow()`](#iscurrenturlbelow)
-- [`lock()`](#lock)
-- [`outputRaw()`](#outputraw)
-- [`preserveRaw()`](#preserveraw)
-- [`subpages()`](#subpages)
+- [echo](#echo)
+- [echof](#echof)
+- [echofRaw](#echofraw)
+- [echoRaw](#echoraw)
+- [generateFromTemplate](#generatefromtemplate)
+- [include](#include)
+- [isCurrentUrl](#iscurrenturl)
+- [isCurrentUrlBelow](#iscurrenturlbelow)
+- [lock](#lock)
+- [outputRaw](#outputraw)
+- [preserveRaw](#preserveraw)
+- [subpages](#subpages)
 
 There are currently 3 contexts where code can run:
 
 - Templates ([HTML, markdown and CSS files](Site-Configuration#types))
-- Config ([`config.before()`](Site-Configuration#before) and [`config.after()`](Site-Configuration#after))
-- Validation ([`config.validate()`](Site-Configuration#validate))
+- Config ([config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after))
+- Validation ([config.validate()](Site-Configuration#validate))
 
 
-### echo()
+### echo
 `echo( string )`
 
 Output a string from a template. HTML entities are encoded automatically. Available in templates.
-Also, see [`echoRaw()`](#echoraw).
+Also, see [echoRaw()](#echoraw).
 
 > **Note:** This function is used under the hood and it's often not necessary to call it manually.
 > For example, these rows do the same thing:
@@ -589,22 +589,22 @@ Also, see [`echoRaw()`](#echoraw).
 > ```
 
 
-### echof()
+### echof
 `echof( format, ... )`
 
 Short form for `echo(F(format, ...))`.
 
 
-### echofRaw()
+### echofRaw
 `echofRaw( format, ... )`
 
 Short form for `echoRaw(F(format, ...))`.
 
 
-### echoRaw()
+### echoRaw
 `echoRaw( string )`
 
-Like [`echo()`](#echo), output a string from a template, except HTML entities don't become encoded in this string.
+Like [echo()](#echo), output a string from a template, except HTML entities don't become encoded in this string.
 Available in templates.
 
 ```lua
@@ -626,10 +626,10 @@ echoRaw("a < b") -- Output is "a < b"
 > ```
 
 
-### generateFromTemplate()
+### generateFromTemplate
 `page = generateFromTemplate( path, templateString )`
 
-Generate a page from a template. Available in `config.before()` and `config.after()`. Example:
+Generate a page from a template. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
 
 ```lua
 local path     = "/dogs/fido.md"
@@ -639,14 +639,14 @@ printf("We generated page '%s'.", page.url)
 ```
 
 
-### include()
+### include
 `html = include( filename )`
 
 Get a HTML template from the *layouts* folder. Available in templates.
-**Note:** Exclude the extension in the filename (e.g. `include"footer"`).
+**Note:** Exclude the extension from the filename (e.g. `include("footer")`).
 
 
-### isCurrentUrl()
+### isCurrentUrl
 `bool = isCurrentUrl( url )`
 
 Check if the relative URL of the current page is `url`. Example:
@@ -658,7 +658,7 @@ You've reached the end!
 ```
 
 
-### isCurrentUrlBelow()
+### isCurrentUrlBelow
 `bool = isCurrentUrlBelow( urlPrefix )`
 
 Check if the relative URL of the current page starts with `urlPrefix`. Example:
@@ -670,12 +670,12 @@ Check if the relative URL of the current page starts with `urlPrefix`. Example:
 ```
 
 
-### lock()
+### lock
 `lock( )`
 
-Prevent further changes to page properties, such as `page.isDraft` and `page.publishDate`.
+Prevent further changes to page properties, such as [page.isDraft](Objects#pageisdraft) and [page.publishDate](Objects#pagepublishdate).
 This allows the current page to be referenced elsewhere even during it's generation.
-Also see [`config.autoLockPages`](Site-Configuration#autolockpages). Example:
+Also see [config.autoLockPages](Site-Configuration#autolockpages). Example:
 
 ```
 {{
@@ -686,29 +686,30 @@ page.title = "Sly Turtles" -- Error!
 ```
 
 
-### outputRaw()
+### outputRaw
 `outputRaw( path, contents )`
 
-Output any data to a file. Available in `config.before()` and `config.after()`. Example:
+Output any data to a file. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
+
 ```lua
 outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
 ```
 
 
-### preserveRaw()
+### preserveRaw
 `preserveRaw( path )`
 
 Prevent a previously [outputted raw file](#outputraw) from being cleaned out after the site generation is done.
-This function makes it possible to not having to call `outputRaw()` every time the site builds which could
-decrease build time. Available in `config.before()` and `config.after()`.
+This function makes it possible to not having to call [outputRaw()](#outputraw) every time the site builds which could
+decrease build time. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
 
 > **Note:** This functionality is automatically used for all raw files in the *content* folder.
 
 
-### subpages()
+### subpages
 `pages = subpages( [ allowCurrentPageToBeIncluded=false ] )`
 
-Recursively get all pages in the current folder and below, sorted by `page.publishDate`.
+Recursively get all pages in the current folder and below, sorted by [page.publishDate](Objects#pagepublishdate).
 Intended for index pages, but can be used anywhere. Available in templates. Example:
 
 ```markdown
@@ -721,11 +722,11 @@ Intended for index pages, but can be used anywhere. Available in templates. Exam
 
 > **Note:** Two pages in the same folder cannot normally request all subpages - that would result in
 > an infinite loop as LuaWebGen tries to generate all subpages before returning a list of them.
-> However, you can solve this by calling [`lock()`](#lock) in all relevant pages,
-> or enable [`config.autoLockPages`](Site-Configuration#autolockpages).
-> This will prevent further changes to essential page information (such as `page.isDraft` or `page.publishDate`)
+> However, you can solve this by calling [lock()](#lock) in all relevant pages,
+> or enable [config.autoLockPages](Site-Configuration#autolockpages).
+> This will prevent further changes to essential page information (such as [page.isDraft](Objects#pageisdraft) or [page.publishDate](Objects#pagepublishdate))
 > and thus allowing the page to be referenced elsewhere even during it's generation.
 >
-> Another possible solution is to generate at least one of those two pages in `config.after()`.
+> Another possible solution is to generate at least one of those two pages in [config.after()](Site-Configuration#after).
 
 
