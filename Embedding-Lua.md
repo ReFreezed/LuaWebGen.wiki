@@ -94,11 +94,11 @@ Several versions of a simplified `for` statement:
 
 ```markdown
 {{ for 3 }}
-- Loop forwards: {{ i }}
+- Loop forwards from 1 to 3: {{ i }}
 {{ end }}
 
 {{ for -3 }}
-- Loop backwards: {{ i }}
+- Loop backwards from 3 to 1: {{ i }}
 {{ end }}
 
 {{ fori dog in data.dogs }}
