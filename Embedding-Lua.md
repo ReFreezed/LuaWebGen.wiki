@@ -60,7 +60,7 @@ These two blocks are equal:
 
 ```html
 <a href="{{ /blog/2008/smörgåsbord/ }}">The Grand Smörgåsbord</a>
-<a href="{{ echo(url("/blog/2008/smörgåsbord/")) }}">The Grand Smörgåsbord</a>
+<a href="{{ echo(url('/blog/2008/smörgåsbord/')) }}">The Grand Smörgåsbord</a>
 ```
 
 
