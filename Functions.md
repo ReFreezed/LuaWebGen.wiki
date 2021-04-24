@@ -674,7 +674,7 @@ Check if the relative URL of the current page starts with `urlPrefix`. Example:
 `lock( )`
 
 Prevent further changes to page properties, such as [page.isDraft](Objects#pageisdraft) and [page.publishDate](Objects#pagepublishdate).
-This allows the current page to be referenced elsewhere even during it's generation.
+This allows the current page to be referenced elsewhere (e.g. in index pages) even during it's generation.
 Also see [config.autoLockPages](Site-Configuration#autolockpages). Example:
 
 ```
