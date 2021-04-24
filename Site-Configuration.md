@@ -122,13 +122,35 @@ all pages (if the block is located at the very beginning of the file - otherwise
 ### before
 Function that is called before site generation.
 
+```lua
+config.before = function()
+	-- ...
+end
+```
+
 
 ### after
 Function that is called after main site generation.
 
+```lua
+config.after = function()
+	-- ...
+end
+```
+
 
 ### validate
 Function that is called after all tasks are done.
+
+```lua
+config.validate = function()
+	-- Example task:
+	validateUrls{
+		"/old-folder/my-post/",
+		"/work-in-progress/dog.png",
+	}
+end
+```
 
 
 
