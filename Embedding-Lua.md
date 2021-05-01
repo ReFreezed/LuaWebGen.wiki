@@ -111,7 +111,7 @@ Templateified `for` statements have several simplified versions:
 {{ end }}
 ```
 
-`fori` is a new keyword here and implies it's an `ipairs()` loop.
+`fori` is a new keyword here and implies it's an [ipairs()](https://www.lua.org/manual/5.1/manual.html#pdf-ipairs) loop.
 
 ```markdown
 {{ fori dog in data.dogs }}
