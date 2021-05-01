@@ -117,7 +117,7 @@ processing of *content* files).
 This is the sequence of steps performed by the program when building a website:
 
 |    | Operation | Context<sup>[1]</sup>
-| -- |
+| -- | -- | --
 | 1. | Load [*config.lua*](Site-Configuration). | none
 | 2. | Call [config.before()](Site-Configuration#before). | config
 | 3. | Process files in *content* folder.<sup>[2]</sup> | template
