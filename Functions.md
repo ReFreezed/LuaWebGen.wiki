@@ -416,6 +416,13 @@ Example:
 local t = {"10","2","1"}
 table.sort(t)  -- t is {"1","10","2"}
 sortNatural(t) -- t is {"1","2","10"}
+
+local objects = {
+	{type="chair", type=1},
+	{type="bed",   type=2},
+	{type="house", type=3},
+}
+sortNatural(objects, "type")
 ```
 
 
