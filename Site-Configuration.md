@@ -6,8 +6,10 @@ The file is expected to return a table with any of these fields:
 - languageCode (see [site](Objects#sitelanguagecode))
 - defaultLayout (see [site](Objects#sitedefaultlayout))
 - [redirections](#redirections)
+- [redirectionLayout](#redirectionlayout)
 - [ignoreFiles](#ignorefiles)
 - [ignoreFolders](#ignorefolders)
+- [ignorePaths](#ignorepaths)
 - [types](#types)
 - [processors](#processors)
 - [rewriteOutputPath](#rewriteoutputpath)
@@ -23,28 +25,66 @@ The file is expected to return a table with any of these fields:
 
 
 ### redirections
+
 Table of URL redirections, with source URLs as keys and target URLs as values. Example:
 
 ```lua
 config.redirections = {
-	["/old-post/"] = "/new-post/",
-	["/duck/"]     = "https://duckduckgo.com/",
+	["/original-post/"] = "/new-post/",           -- Internal redirect.
+	["/duck/"]          = "http://duck.example/", -- External redirect.
 }
 ```
 
-Also see [page.aliases](Objects#pagealiases) for page-level redirections (which work the same way),
+Also see [page.aliases](Objects#pagealiases) for page-level redirections/aliases (which work exactly the same),
 and [htaccess.redirect](#htaccessredirect) if you're on an Apache server.
 
 
+### redirectionLayout
+
+Set what layout should be used for `.html` files that redirect visitors.
+For example, a value of `"redirect"` corresponds to the file `layouts/redirect.html`.
+If this is empty (the default) then a simple default file is generated.
+
+Layout pages will have the [page.redirectionTarget](Objects#pageredirectiontarget)
+value set the redirection target URL.
+
+
 ### ignoreFiles
-Array of filename patterns to exclude from site generation.
+
+Array of filename [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for files to exclude from site generation. Example:
+
+```lua
+-- Exclude Photoshop files.
+config.ignoreFiles = {"%.psd$"}
+```
 
 
 ### ignoreFolders
-Array of folder name patterns to exclude from site generation.
+
+Array of filename [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for folders to exclude from site generation. Example:
+
+```lua
+config.ignoreFolders = {
+	"^backup$",
+	"^temp$",
+}
+```
+
+
+### ignorePaths
+
+Array of path [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for files to exclude from site generation. Example:
+
+```lua
+config.ignorePaths = {
+	"^/images/.*%.psd$", -- Exclude all Photoshop files in the images folder (including subfolders).
+	"^/work-in-progress/secret-project/", -- Exclude everything in the secret folder.
+}
+```
 
 
 ### types
+
 Table of template file types, with file extensions as keys and file types as values.
 Valid types are `"markdown"`, `"html"` and `"othertemplate"`.
 
@@ -63,6 +103,7 @@ If you e.g. don't want CSS files to be treated as templates you can simply omit 
 
 
 ### processors
+
 Table with file content processors, with file extensions as keys and functions as values.
 All files pass through these before being written to the *output* folder.
 Example:
@@ -76,8 +117,9 @@ end
 
 
 ### rewriteOutputPath
+
 Use this to control where files are written inside the *output* folder.
-Note that URLs don't change.
+Note that URLs are not affected and do not change!
 Example usage of `rewriteOutputPath` is to use it together with URL rewriting on the server.
 Most people should ignore this configuration entirely.
 
@@ -90,37 +132,43 @@ config.rewriteOutputPath = "/subfolder%s" -- %s is the original path.
 -- etc.
 ```
 
-If the value is a function then the function is expected to return the rewritten path. Example:
+If the value is a function then the function gets the original path as it's argument and is expected to return the rewritten path. Example:
 
 ```lua
 config.rewriteOutputPath = function(path)
 	-- Put .css and .js files in a subfolder.
-	if isAny(getExtension(path), {"css","js"}) then
+	if isAny(getExtension(path), "css","js") then
 		return "/subfolder"..path
 	end
 	return path
 end
 ```
 
-The default value for `rewriteOutputPath` is `"%s"`
+The default value for `rewriteOutputPath` is `"%s"` (i.e. paths are not rewritten).
 
 
 ### rewriteExcludes
-This is an array of path patterns for files that should not be rewritten by [rewriteOutputPath](#rewriteoutputpath). Example:
+
+This is an array of path [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for files that should not be rewritten by [rewriteOutputPath](#rewriteoutputpath). Example:
 
 ```lua
--- Exclude topmost .htaccess file.
-config.rewriteExcludes = {"^/%.htaccess$"}
+-- Exclude all PNG images and the topmost .htaccess file.
+config.rewriteExcludes = {
+	"%.png$",
+	"^/%.htaccess$",
+}
 ```
 
 
 ### autoLockPages
+
 If the value is **true** then [lock()](Functions#lock) is called automatically right after the first code block on
 all pages (if the block is located at the very beginning of the file - otherwise, `lock()` will not be called).
 
 
 ### before
-Function that is called before site generation.
+
+Function that is called before regular site generation.
 
 ```lua
 config.before = function()
@@ -130,7 +178,8 @@ end
 
 
 ### after
-Function that is called after main site generation.
+
+Function that is called after regular site generation.
 
 ```lua
 config.after = function()
@@ -140,7 +189,8 @@ end
 
 
 ### validate
-Function that is called after all tasks are done.
+
+Function that is called after all other tasks are done.
 
 ```lua
 config.validate = function()
@@ -155,13 +205,15 @@ end
 
 
 ## htaccess
+
 This is a table with special Apache server *.htaccess* file settings.
 If this field is set then a *.htaccess* is automatically created at the top of the *output* folder.
-If the file already exists then new directives are appended to the end of the file, unless otherwise noted.
+If the *.htaccess* already exists then new directives are appended to the end of the file, unless otherwise noted.
+
 The table can have any of these fields:
 
 ```lua
-errors    -- Table with HTTP error documents.
+errors    -- Table with HTTP error pages.
 noIndexes -- Flag for disabling automatic directory listings.
 redirect  -- Flag for using mod_rewrite to redirect URLs.
 www       -- Flag for whether mod_rewrite should add or remove www from request URLs.
@@ -169,22 +221,26 @@ www       -- Flag for whether mod_rewrite should add or remove www from request 
 
 
 ### htaccess.errors
+
 Table with [HTTP error codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) as keys and documents as values.
-Writes [ErrorDocument](https://httpd.apache.org/docs/2.2/mod/core.html#errordocument) directives.
+Writes [ErrorDocument](https://httpd.apache.org/docs/2.4/mod/core.html#errordocument) directives.
 Example:
 
 ```lua
 config.htaccess.errors = {
-	[404] = "/error/404/",
-	[500] = "/error/internal-server/",
+	[404] = "/error/404/index.html",
+	[500] = "/error/internal-server/index.html",
+	[403] = "Forbidden!",
+	[401] = [["Unauthorized Access - incorrect login details"]],
 }
 ```
 
-> **Note:** Specified document pages are automatically marked as [special](Objects#pageisspecial).
+> **Note:** Pages for specified documents are automatically marked as [special](Objects#pageisspecial).
 
 
 ### htaccess.noIndexes
-This flag disables [automatic directory listings](https://wiki.apache.org/httpd/DirectoryListings#Directory_Listings).
+
+If **true**, disables [automatic directory listings](https://cwiki.apache.org/confluence/display/httpd/DirectoryListings#DirectoryListings-DirectoryListings).
 It adds this directive:
 
 ```aconf
@@ -193,17 +249,21 @@ Options -Indexes
 
 
 ### htaccess.redirect
-If set, then [rewrite directives](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html)
+
+If **true** then [rewrite directives](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html)
 are added for all page aliases and redirections.
-To control where the directives are inserted, add the following to the line where they should be inserted:
+To control where the directives are inserted, if you already have an `.htaccess` file, add the following line where they should be inserted:
 
 ```aconf
 # :webgen.rewriting:
 ```
 
+If this line isn't present then the directives are added at the bottom of the file.
+
 
 ### htaccess.www
-If set then `"www."` is either added or removed depending on what format is used in `config.baseUrl`.
-Uses [mod_rewrite](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html).
+
+If **true** then `"www."` is either added or removed depending on what format is used in `config.baseUrl`.
+Uses [mod_rewrite](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html).
 
 

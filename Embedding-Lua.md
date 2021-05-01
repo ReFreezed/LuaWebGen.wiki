@@ -8,9 +8,9 @@
 
 ## Code Blocks
 
-Lua can be embedded in .html, .md and .css files by default.
-A block of code exists between `{{` and `}}`, which can be literally anywhere in the file.
-Code is not context sensitive, other than what type of file it is in (e.g. HTML entities may get encoded in .html and .md files, but not in .css files).
+Lua can be embedded in `.html`, `.md` and `.css` files by default.
+A block of code exists between `{{` and `}}`, which can be literally anywhere in the file (even inside HTML comment tags).
+Code is not context sensitive, other than what type of file it is in (e.g. HTML entities may get encoded in `.html` and `.md` files, but not in `.css` files).
 
 ```html
 <h1>Questions for year {{ os.date("%Y") }}</h1>
@@ -23,7 +23,7 @@ Code is not context sensitive, other than what type of file it is in (e.g. HTML 
 </section>
 ```
 
-There are two main kinds of code blocks: Those that output (or "echo") a value, and those that just contain code to run.
+There are two main kinds of code blocks: Those that output (or "[echo](Functions#echo)") a value, and those that just contain code to run.
 
 If the block contains a value expression then the result is echoed:
 
@@ -56,11 +56,20 @@ Otherwise the code just runs:
 
 There is a third special kind of block that can be used for outputting percent-encoded URLs.
 The block should contain a relative or absolute URL (without quotes or anything else).
-These two blocks are equal:
+These three blocks are equal:
 
 ```html
 <a href="{{ /blog/2008/smörgåsbord/ }}">The Grand Smörgåsbord</a>
+<a href="{{ url('/blog/2008/smörgåsbord/') }}">The Grand Smörgåsbord</a>
 <a href="{{ echo(url('/blog/2008/smörgåsbord/')) }}">The Grand Smörgåsbord</a>
+```
+
+Whitespace around code blocks can be trimmed away by putting `*` inside the block near `{{` or `}}`:
+
+```markdown
+A {{  echo("B")  }} C   This results in "A B C"
+A {{* echo("B") *}} C   This results in "ABC"
+A {{* echo("B")  }} C   This results in "AB C"
 ```
 
 
@@ -90,22 +99,34 @@ Extra spaces are fine.
 
 
 ### for / fori
-Several versions of a simplified `for` statement:
+Templateified `for` statements have several simplified versions:
 
 ```markdown
 {{ for 3 }}
 - Loop forwards from 1 to 3: {{ i }}
 {{ end }}
 
-{{ for -3 }}
+{{ for < 3 }}
 - Loop backwards from 3 to 1: {{ i }}
 {{ end }}
+```
 
+`fori` is a new keyword here and implies it's an `ipairs()` loop.
+
+```markdown
 {{ fori dog in data.dogs }}
 - {{ i }}: {{ dog.name }}
 {{ end }}
 
 {{ fori data.dogs }}
+- {{ i }}: {{ it.name }}
+{{ end }}
+```
+
+`fori` also supports `<` for looping backwards.
+
+```markdown
+{{ fori < data.dogs }}
 - {{ i }}: {{ it.name }}
 {{ end }}
 ```

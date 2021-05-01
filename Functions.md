@@ -30,6 +30,7 @@
 - [getFilename](#getfilename)
 - [getImageDimensions](#getimagedimensions)
 - [getKeys](#getkeys)
+- [getOutputtedFiles](#getoutputtedfiles)
 - [img](#img)
 - [indexOf](#indexof)
 - [ipairsr](#ipairsr)
@@ -181,29 +182,37 @@ Alias for [math.floor()](http://www.lua.org/manual/5.1/manual.html#pdf-math.floo
 `template = formatTemplate( format, valueTable )`
 
 Quick and dirty formatting of a template, presumably before using [generateFromTemplate()](#generatefromtemplate).
-This replaces all instances of `:key:` with the corresponding field from `valueTable`.
+This replaces all instances of `:key:` with the corresponding field's value from `valueTable`.
 Example:
 
 ```lua
-local template = formatTemplate(
-	[[
-		{{
-		page.title  = :title:
-		page.layout = "awesome"
-		}}
+local templateUnformatted = [[
+My dog, :dogName:, likes :thing:.
+Other dogs probably like :thing: too!
+]]
 
-		My dog likes :thing:.
-		Other dogs probably like :thing: too!
-	]],
-	{
-		title = F("%q", "Timmie the Dog"), -- Remember, :title: is in the code block.
-		thing = "bones",
-	}
-)
-generateFromTemplate("dogs/info.md", template)
+local template = formatTemplate(templateUnformatted, {
+	dogName = "Timmie the Dog",
+	thing   = "bones",
+})
+
+generateFromTemplate("/dogs/info.md", template)
 ```
 
-Also see [toLua()](#tolua).
+Note that [generateFromTemplate()](#generatefromtemplate) can take [page parameters](Objects#params) as an argument
+that code blocks in the template can use, so the above could be written more cleanly like this:
+
+```lua
+local template = [[
+My dog, {{P.dogName}}, likes {{P.thing}}.
+Other dogs probably like {{P.thing}} too!
+]]
+
+generateFromTemplate("/dogs/info.md", template, {
+	dogName = "Timmie the Dog",
+	thing   = "bones",
+})
+```
 
 
 ### generatorMeta
@@ -265,6 +274,17 @@ Get the width and height of an image. Returns **nil** and a message on error.
 Get the keys from a table.
 
 
+### getOutputtedFiles
+`fileInfos = getOutputtedFiles( )`
+
+Get an array with information about outputted files/pages.
+Each item is a table with these fields:
+
+- `path`: Path to the written file in the *output* folder (after having been rewritten by [rewriteOutputPath](Site-Configuration#rewriteoutputpath)).
+- `url`: The relative URL for the file.
+- `sourcePath`: Path to the file in the *content* folder that triggered the creation of the written file (if there was one - otherwise this is an empty string).
+
+
 ### img
 `html = img( url [, alt="", title ] )`<br>
 `html = img( url [, alt="", useAltAsTitle=false ] )`
@@ -285,8 +305,7 @@ Iterate backwards through an array.
 
 
 ### isAny
-`bool = isAny( valueToCompare, value1, value2, ... )`<br>
-`bool = isAny( valueToCompare, arrayOfValues )`
+`bool = isAny( valueToCompare, value1, value2, ... )`
 
 Compare a value against a set of values.
 
@@ -294,7 +313,7 @@ Compare a value against a set of values.
 ### markdown
 `html = markdown( markdownText )`
 
-Convert markdown to HTML.
+Convert Markdown to HTML.
 
 
 ### max
@@ -320,7 +339,7 @@ local b = newStringBuilder()
 -- Add things.
 b('<img src="icon.png">') -- One argument adds a plain value.
 b(42) -- The one argument can be any value.
-b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments act like string.format() .
+b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments act like string.format().
 
 -- Get the contents.
 local html = b() -- No arguments returns the concatenated string.
@@ -410,9 +429,9 @@ At least one of `thumbWidth` or `thumbHeight` must be a positive number.
 Example:
 
 ```
-{{thumb("/images/gorillaz-fan-art.png", 400, 400, true) -- Max size is 400x400. }}
-{{thumb("/images/a-big-tree.gif", 512, true)            -- Max width is 512.    }}
-{{thumb("/images/1000-clown-cars.jpg", 0, 350, false)   -- Max height is 350.   }}
+{{ thumb("/images/gorillaz-fan-art.png", 400, 400, true) --[[ Max size is 400x400. ]] }}
+{{ thumb("/images/a-big-tree.gif", 512, true)            --[[ Max width is 512.    ]] }}
+{{ thumb("/images/1000-clown-cars.jpg", 0, 350, false)   --[[ Max height is 350.   ]] }}
 ```
 
 
@@ -425,30 +444,17 @@ Convert a time number to a [datetime](Datetime) string.
 ### toLua
 `luaString = toLua( value )`
 
-Convert any value to Lua code. Useful e.g. when sending tables to layouts. Example:
+Convert a value to a Lua literal.
+Supported value types are: boolean, nil, number, string and table.
+Example:
 
 ```lua
-local credits = {
-	{what="Fabric", who="Soft Inc."},
-	{what="Paint",  who="Bob Bobson Co."},
-}
-
-local template = formatTemplate(
-	[[
-		{{
-		page.title = :title:
-		P.creditsInPageFooter = :credits:
-		}}
-
-		Experience the best carpets around!
-	]],
-	{
-		title   = toLua("Carpets"),
-		credits = toLua(credits),
-	}
-)
-
-generateFromTemplate("products/carpets.md", template)
+-- Round-trip test for a string value.
+local valueBefore = "foo"
+local luaCode     = "return "..toLua(valueBefore)
+local chunk       = loadstring(luaCode)
+local valueAfter  = chunk()
+assert(valueBefore == valueAfter)
 ```
 
 
@@ -458,7 +464,7 @@ generateFromTemplate("products/carpets.md", template)
 Convert a [datetime](Datetime) to a normal time number value that standard libraries understand. Example:
 
 ```lua
-local time = toTime(page.publishDate)
+local time        = toTime(page.publishDate)
 local publishYear = os.date("%Y", time)
 ```
 
@@ -495,10 +501,11 @@ Same as [url()](#url) but also prepends [site.baseUrl](Objects#sitebaseurl) to r
 
 
 ### urlExists
-`urlExists( url )`
+`bool = urlExists( url )`
 
 Check that a file for the URL exists.
-Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
+Useful e.g. as a sanity check after moving a bunch of pages (that now should have explicit aliases).
+Note that URLs to pages that have not been generated yet will make the function return **false**.
 See [validateUrls()](#validateurls) for multiple URL checks.
 Example:
 
@@ -570,7 +577,7 @@ Prints a big warning message to the console once only. Nothing else happens.
 
 There are currently 3 contexts where code can run:
 
-- Templates ([HTML, markdown and CSS files](Site-Configuration#types))
+- Templates ([HTML, Markdown and CSS files](Site-Configuration#types))
 - Config ([config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after))
 - Validation ([config.validate()](Site-Configuration#validate))
 
@@ -584,8 +591,8 @@ Also, see [echoRaw()](#echoraw).
 > **Note:** This function is used under the hood and it's often not necessary to call it manually.
 > For example, these rows do the same thing:
 > ```
-> {{date"%Y"}}
-> {{echo(date"%Y")}}
+> {{ date"%Y" }}
+> {{ echo(date"%Y") }}
 > ```
 
 
@@ -612,24 +619,27 @@ echo   ("a < b") -- Output is "a &lt; b"
 echoRaw("a < b") -- Output is "a < b"
 ```
 
-> **Note:** In templates, if echo isn't used then HTML entities are sometimes encoded and
-> sometimes not - LuaWebGen tries to be smart about it:
+> **Note:** In templates, if an echo function isn't used then HTML entities are
+> sometimes encoded and sometimes not - LuaWebGen tries to be smart about it:
 > ```
-> {{"<br>"}}            -- Output is "<br>"
-> {{"Foo <br>"}}        -- Output is "Foo &lt;br&gt;"
+> {{ "<br>" }}            -- Output is "<br>"
+> {{ "Foo <br>" }}        -- Output is "Foo &lt;br&gt;"
 >
-> {{echo"<br>"}}        -- Output is "&lt;br&gt;"
-> {{echo"Foo <br>"}}    -- Output is "Foo &lt;br&gt;"
+> {{ echo"<br>" }}        -- Output is "&lt;br&gt;"
+> {{ echo"Foo <br>" }}    -- Output is "Foo &lt;br&gt;"
 >
-> {{echoRaw"<br>"}}     -- Output is "<br>"
-> {{echoRaw"Foo <br>"}} -- Output is "Foo <br>"
+> {{ echoRaw"<br>" }}     -- Output is "<br>"
+> {{ echoRaw"Foo <br>" }} -- Output is "Foo <br>"
 > ```
 
 
 ### generateFromTemplate
-`page = generateFromTemplate( path, templateString )`
+`page = generateFromTemplate( path, templateString [, pageParameters={} ] )`
 
-Generate a page from a template. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
+Generate a page from a template.
+Optionally takes [page parameters](Objects#pageparams) as an argument for code blocks in the template, or it's layout, to use.
+Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
+Examples:
 
 ```lua
 local path     = "/dogs/fido.md"
@@ -638,35 +648,61 @@ local page     = generateFromTemplate(path, template)
 printf("We generated page '%s'.", page.url)
 ```
 
+```lua
+local template = [[
+{{
+page.title  = "Carpets"
+page.layout = "normalPageWithFooter"
+}}
+
+Experience the best carpets around!
+]]
+
+local params = {
+	creditsInPageFooter = {
+		{what="Fabric", who="Soft Inc."},
+		{what="Paint",  who="Bob Bobson Co."},
+	},
+}
+
+generateFromTemplate("/products/carpets.md", template, params)
+```
+
 
 ### include
 `html = include( filename )`
 
-Get a HTML template from the *layouts* folder. Available in templates.
+Get a HTML template from the *layouts* folder.
+Available in templates.
+
 **Note:** Exclude the extension from the filename (e.g. `include("footer")`).
 
 
 ### isCurrentUrl
 `bool = isCurrentUrl( url )`
 
-Check if the relative URL of the current page is `url`. Example:
+Check if the relative URL of the current page is `url`.
+Available in templates.
+Example:
 
 ```
-{{if isCurrentUrl"/blog/last-post/"}}
+{{ if isCurrentUrl"/blog/last-post/" }}
 You've reached the end!
-{{end}}
+{{ end }}
 ```
 
 
 ### isCurrentUrlBelow
 `bool = isCurrentUrlBelow( urlPrefix )`
 
-Check if the relative URL of the current page starts with `urlPrefix`. Example:
+Check if the relative URL of the current page starts with `urlPrefix`.
+Available in templates.
+Example:
 
 ```html
-{{local class =  isCurrentUrlBelow"/blog/" and "current" or ""}}
+{{ local class = isCurrentUrlBelow"/blog/" and "current" or "" }}
 
-<a href="/blog/" class="{{class}}">Blog</a>
+<a href="/blog/" class="{{ class }}">Blog</a>
 ```
 
 
@@ -715,9 +751,9 @@ Intended for index pages, but can be used anywhere. Available in templates. Exam
 ```markdown
 # Blog Archive
 
-{{fori page in subpages()}}
-- [{{page.publishDate}} {{page.title}}]({{page.permalink}})
-{{end}}
+{{ fori page in subpages() }}
+- [{{ page.publishDate }} {{ page.title }}]({{ page.url }})
+{{ end }}
 ```
 
 > **Note:** Two pages in the same folder cannot normally request all subpages - that would result in
