@@ -149,7 +149,7 @@ The default value for `rewriteOutputPath` is `"%s"` (i.e. paths are not rewritte
 
 ### rewriteExcludes
 
-This is an array of path [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for files that should not be rewritten by [rewriteOutputPath](#rewriteoutputpath). Example:
+Array of path [patterns](https://www.lua.org/manual/5.1/manual.html#5.4.1) for files that should not be rewritten by [rewriteOutputPath](#rewriteoutputpath). Example:
 
 ```lua
 -- Exclude all PNG images and the topmost .htaccess file.
