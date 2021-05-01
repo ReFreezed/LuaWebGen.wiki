@@ -75,7 +75,7 @@ can contain `.lua`, `.toml` and `.xml` files.
 
 This folder contains templates in the form of `.html` files that comprise all
 parts of webpages except for the [content](Objects#pagecontent) itself. Each
-page can specify what [layout](Objects#pagelayout) they should to use.
+page can specify what [layout](Objects#pagelayout) they should use.
 
 
 ### layouts/page.html
