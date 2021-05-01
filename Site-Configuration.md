@@ -258,7 +258,7 @@ To control where the directives are inserted, if you already have an `.htaccess`
 # :webgen.rewriting:
 ```
 
-If this line isn't present then the directives are added at the bottom of the file.
+If this line isn't present then the directives are added at the end of the file.
 
 
 ### htaccess.www

@@ -5,6 +5,8 @@ Welcome to the LuaWebGen documentation. See the sidebar for all topics.
 - [Build Process](#build-process)
 - [Notes](#notes)
 
+---
+
 
 
 ## Terminology
