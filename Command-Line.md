@@ -57,7 +57,7 @@ Auto-build website when changes are detected. This makes LuaWebGen run until you
 ### --drafts
 `--drafts` or `-d`
 
-Include page drafts when building.
+Include [page drafts](Objects#pageisdraft) when building.
 
 ### --force
 `--force` or `-f`
