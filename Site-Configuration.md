@@ -213,7 +213,7 @@ If the *.htaccess* already exists then new directives are appended to the end of
 The table can have any of these fields:
 
 ```lua
-errors    -- Table with HTTP error pages.
+errors    -- Table with HTTP error documents.
 noIndexes -- Flag for disabling automatic directory listings.
 redirect  -- Flag for using mod_rewrite to redirect URLs.
 www       -- Flag for whether mod_rewrite should add or remove www from request URLs.
