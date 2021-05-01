@@ -355,7 +355,8 @@ Get the current date and time as a [datetime](Datetime) string.
 ### pairsSorted
 `for key, value in pairsSorted( table ) do`
 
-Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table, but in alphabetic order of the keys.
+Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table,
+but in alphabetic order of the keys ([sorted naturally](https://en.wikipedia.org/wiki/Natural_sort_order)).
 Note that the function does not detect additions or removals of table fields during the iteration.
 
 
@@ -409,6 +410,13 @@ Round a number.
 
 [Naturally sort](https://en.wikipedia.org/wiki/Natural_sort_order) an array of strings.
 If the array contains tables you can sort by a specific *attribute* instead.
+Example:
+
+```lua
+local t = {"10","2","1"}
+table.sort(t)  -- t is {"1","10","2"}
+sortNatural(t) -- t is {"1","2","10"}
+```
 
 
 ### split
