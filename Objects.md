@@ -86,7 +86,7 @@ Drafts are excluded from the building process (unless the [--drafts](Command-Lin
 
 ### page.isHome
 
-If the current page is the root index page, aka the home page.
+If the current page is the root index page, aka the homepage.
 
 
 ### page.isIndex
