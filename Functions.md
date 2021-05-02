@@ -105,7 +105,7 @@ local css = cssPrefix("flex", "auto")
 `string = date( format [, time=now ] )`
 
 Alias for [os.date()](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
-(See the [C docs for date format](http://www.cplusplus.com/reference/ctime/strftime/).)
+(See the [C docs for date format](https://www.cplusplus.com/reference/ctime/strftime/).)
 
 
 ### entities
@@ -137,7 +137,7 @@ Check if a file exists in the *content* folder.
 ### fileExistsInOutput
 `bool = fileExistsInOutput( path [, skipRewriting=false ] )`
 
-Check if a file exists in the *output* folder, optionally without the usual rewriting of the path.
+Check if a file exists in the *output* folder, optionally without the usual [rewriting](Site-Configuration#rewriteoutputpath) of the path.
 
 
 ### files
@@ -280,7 +280,7 @@ Get the keys from a table.
 Get an array with information about outputted files/pages.
 Each item is a table with these fields:
 
-- `path`: Path to the written file in the *output* folder (after having been rewritten by [rewriteOutputPath](Site-Configuration#rewriteoutputpath)).
+- `path`: Path to the written file in the *output* folder (after having been rewritten by [config.rewriteOutputPath](Site-Configuration#rewriteoutputpath)).
 - `url`: The relative URL for the file.
 - `sourcePath`: Path to the file in the *content* folder that triggered the creation of the written file (if there was one - otherwise this is an empty string).
 
@@ -338,7 +338,7 @@ local b = newStringBuilder()
 
 -- Add things.
 b('<img src="icon.png">') -- One argument adds a plain value.
-b(42) -- The one argument can be any value.
+b(42) -- The one argument can be of any type.
 b('<h1>%s</h1>', entities(page.title)) -- Multiple arguments act like string.format().
 
 -- Get the contents.
@@ -548,7 +548,7 @@ urlize("Hello, big world!") -- "hello-big-world"
 `validateUrls( urls )`
 
 Check that files for multiple URLs exist, and trigger an error if any don't exist.
-Useful e.g. as a sanity check after moving a bunch of pages (that now should have aliases).
+Useful e.g. as a sanity check after moving a bunch of pages (that now should have explicit aliases).
 See [urlExists()](#urlexists) for single URL checks.
 Example:
 
@@ -651,7 +651,7 @@ echoRaw("a < b") -- Output is "a < b"
 ### generateFromTemplate
 `page = generateFromTemplate( path, templateString [, pageParameters={} ] )`
 
-Generate a page from a template.
+Generate a page from a template string.
 Optionally takes [page parameters](Objects#pageparams) as an argument for code blocks in the template, or it's layout, to use.
 Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
 Examples:
@@ -687,7 +687,7 @@ generateFromTemplate("/products/carpets.md", template, params)
 ### include
 `html = include( filename )`
 
-Get a HTML template from the *layouts* folder.
+Get the result of a HTML template from the *layouts* folder.
 Available in templates.
 
 **Note:** Exclude the extension from the filename (e.g. `include("footer")`).
