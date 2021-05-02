@@ -725,7 +725,7 @@ Example:
 `lock( )`
 
 Prevent further changes to page properties, such as [page.isDraft](Objects#pageisdraft) and [page.publishDate](Objects#pagepublishdate).
-This allows the current page to be referenced elsewhere (e.g. in index pages) even during it's generation.
+This allows the current page to be referenced elsewhere (e.g. in index pages) even during it's generation, preventing circular dependencies.
 Also see [config.autoLockPages](Site-Configuration#autolockpages). Example:
 
 ```
@@ -740,7 +740,7 @@ page.title = "Sly Turtles" -- Error!
 ### outputRaw
 `outputRaw( path, contents )`
 
-Output any data to a file. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
+Output any data to a file in the *output* folder. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
 
 ```lua
 outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
@@ -750,11 +750,11 @@ outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
 ### preserveRaw
 `preserveRaw( path )`
 
-Prevent a previously [outputted raw file](#outputraw) from being cleaned out after the site generation is done.
+Prevent a previously [outputted raw file](#outputraw) from being cleaned out from the *output* folder after the site generation is done.
 This function makes it possible to not having to call [outputRaw()](#outputraw) every time the site builds which could
 decrease build time. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
 
-> **Note:** This functionality is automatically used for all raw files in the *content* folder.
+> **Note:** This functionality is automatically used for all non-template files (like images or JavaScript files) in the *content* folder.
 
 
 ### subpages

@@ -56,7 +56,19 @@ page.aliases = {"/how-to-make-omelet/", "/omelet-tutorial/"}
 
 ### page.content
 
-The HTML contents of the current page. Available in layouts.
+The HTML contents of the current page. Available in layouts. Example:
+
+```html
+<!-- layouts/page.html -->
+<html>
+	<head>
+		<title>{{ page.title }}</title>
+	</head>
+	<body>
+		{{ page.content }}
+	</body>
+</html>
+```
 
 
 ### page.date
