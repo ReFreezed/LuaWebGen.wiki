@@ -145,17 +145,19 @@ Check if a file exists in the *output* folder, optionally without the usual [rew
 `paths = files( folder, [ onlyFilenames=false, ] fileExtensionArray )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] filterFunction )`
 
-Get a list of files in a folder inside the *content* folder. Examples:
+Get a list of files in a folder inside the *content* folder.
+Examples:
 
 ```lua
 local function dogFilter(filename)
 	if filename:find"dog" then
 		return true
 	end
+	return false
 end
 
 local imagePaths  = files("/images", IMAGE_EXTENSIONS)
-local psFilePaths = files("/resources/misc", "%.psd$")
+local psdFilenames = files("/resources/misc", true, "%.psd$")
 local dogPaths    = files("/animal-files", dogFilter)
 ```
 
@@ -199,8 +201,8 @@ local template = formatTemplate(templateUnformatted, {
 generateFromTemplate("/dogs/info.md", template)
 ```
 
-Note that [generateFromTemplate()](#generatefromtemplate) can take [page parameters](Objects#params) as an argument
-that code blocks in the template can use, so the above could be written more cleanly like this:
+Note that [generateFromTemplate()](#generatefromtemplate) can take [page parameters](Objects#pageparams) as an argument
+that code blocks in the template can use. So, the above could be written more cleanly like this:
 
 ```lua
 local template = [[
@@ -218,7 +220,7 @@ generateFromTemplate("/dogs/info.md", template, {
 ### generatorMeta
 `html = generatorMeta( [ hideVersion=false ] )`
 
-Generate HTML generator meta tag (e.g. `<meta name="generator" content="LuaWebGen 1.0.0">`).
+Get HTML generator meta tag (e.g. `<meta name="generator" content="LuaWebGen 1.0.0">`).
 This tag makes it possible to track how many websites use this generator, which is cool!
 This should be placed in the `<head>` element.
 
@@ -441,11 +443,14 @@ local dogs = split("Fido,Grumpy,The Destroyer", ",")
 
 Create a thumbnail from an image.
 At least one of `thumbWidth` or `thumbHeight` must be a positive number.
+`0` means no restriction in that dimension.
+The aspect ratio of the image will be preserved (which may make the thumbnail less wide or tall than the specified dimensions - there will be no letterbox effect added).
 Example:
 
 ```
 {{ thumb("/images/gorillaz-fan-art.png", 400, 400, true) --[[ Max size is 400x400. ]] }}
 {{ thumb("/images/a-big-tree.gif", 512, true)            --[[ Max width is 512.    ]] }}
+{{ thumb("/images/a-big-tree.gif", 512, 0, true)         --[[ Same as the above.   ]] }}
 {{ thumb("/images/1000-clown-cars.jpg", 0, 350, false)   --[[ Max height is 350.   ]] }}
 ```
 
@@ -590,7 +595,7 @@ Prints a big warning message to the console once only. Nothing else happens.
 - [preserveRaw](#preserveraw)
 - [subpages](#subpages)
 
-There are currently 3 contexts where code can run:
+There are currently 3 *contexts* where code can run:
 
 - Templates ([HTML, Markdown and CSS files](Site-Configuration#types))
 - Config ([config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after))
