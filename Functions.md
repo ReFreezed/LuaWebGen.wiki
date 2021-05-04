@@ -441,17 +441,17 @@ local dogs = split("Fido,Grumpy,The Destroyer", ",")
 ### thumb
 `html = thumb( imagePath, thumbWidth [, thumbHeight ] [, isLink=false ] )`
 
-Create a thumbnail from an image.
+Create a thumbnail from an image and get HTML code for showing the thumbnail.
 At least one of `thumbWidth` or `thumbHeight` must be a positive number.
 `0` means no restriction in that dimension.
-The aspect ratio of the image will be preserved (which may make the thumbnail less wide or tall than the specified dimensions - there will be no letterbox effect added).
+Note that sides may get cut off if the aspect ratio of the thumbnail is different from the image.
 Example:
 
 ```
-{{ thumb("/images/gorillaz-fan-art.png", 400, 400, true) --[[ Max size is 400x400. ]] }}
-{{ thumb("/images/a-big-tree.gif", 512, true)            --[[ Max width is 512.    ]] }}
+{{ thumb("/images/gorillaz-fan-art.png", 400, 400, true) --[[ Size is 400x400.   ]] }}
+{{ thumb("/images/a-big-tree.gif", 512, true)            --[[ Width is 512.      ]] }}
 {{ thumb("/images/a-big-tree.gif", 512, 0, true)         --[[ Same as the above.   ]] }}
-{{ thumb("/images/1000-clown-cars.jpg", 0, 350, false)   --[[ Max height is 350.   ]] }}
+{{ thumb("/images/1000-clown-cars.jpg", 0, 350, false)   --[[ Height is 350.     ]] }}
 ```
 
 
