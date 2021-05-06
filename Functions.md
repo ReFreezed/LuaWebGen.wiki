@@ -44,6 +44,7 @@
 - [prettyUrl](#prettyurl)
 - [printf](#printf)
 - [printfOnce](#printfonce)
+- [printObject](#printobject)
 - [printOnce](#printonce)
 - [removeItem](#removeitem)
 - [round](#round)
@@ -156,9 +157,9 @@ local function dogFilter(filename)
 	return false
 end
 
-local imagePaths  = files("/images", IMAGE_EXTENSIONS)
+local imagePaths   = files("/images", IMAGE_EXTENSIONS)
 local psdFilenames = files("/resources/misc", true, "%.psd$")
-local dogPaths    = files("/animal-files", dogFilter)
+local dogPaths     = files("/animal-files", dogFilter)
 ```
 
 
@@ -389,6 +390,14 @@ Short form for `print(F(format, ...))`.
 Print a formatted message only once. Meant for preventing too much spam in the console/log.
 
 
+### printObject
+`printObject( ... )`
+
+Better printing of tables (though the function accepts any value).
+
+Note: Does not print to the log file - only to stdout.
+
+
 ### printOnce
 `printOnce( ... )`
 
@@ -450,7 +459,7 @@ Example:
 ```
 {{ thumb("/images/gorillaz-fan-art.png", 400, 400, true) --[[ Size is 400x400.   ]] }}
 {{ thumb("/images/a-big-tree.gif", 512, true)            --[[ Width is 512.      ]] }}
-{{ thumb("/images/a-big-tree.gif", 512, 0, true)         --[[ Same as the above.   ]] }}
+{{ thumb("/images/a-big-tree.gif", 512, 0, true)         --[[ Same as the above. ]] }}
 {{ thumb("/images/1000-clown-cars.jpg", 0, 350, false)   --[[ Height is 350.     ]] }}
 ```
 
@@ -654,7 +663,9 @@ echoRaw("a < b") -- Output is "a < b"
 
 
 ### generateFromTemplate
-`page = generateFromTemplate( path, templateString [, pageParameters={} ] )`
+`page = generateFromTemplate( path, templateString )`<br>
+`page = generateFromTemplate( path, templateString, pageParameters )`<br>
+`page = generateFromTemplate( path, templateString, pageInitializer )`<br>
 
 Generate a page from a template string.
 Optionally takes [page parameters](Objects#pageparams) as an argument for code blocks in the template, or it's layout, to use.
@@ -686,6 +697,29 @@ local params = {
 }
 
 generateFromTemplate("/products/carpets.md", template, params)
+```
+
+If the `pageInitializer` argument is given, it should be a callback function.
+It will execute before any embedded code in the template just as if the function's body was the topmost part of the [header code block](Embedding-Lua#header-code-block).
+The function also will be called in the *template* context, so the usual global objects, like [page](Objects#page) or [params](Objects#params), are accessible like normally in a template.
+In other words, this is a good place to update page properties.
+
+This example has the same outcome as the previous example:
+
+```lua
+local template = [[
+Experience the best carpets around!
+]]
+
+generateFromTemplate("/products/carpets.md", template, function()
+	page.title  = "Carpets"
+	page.layout = "normalPageWithFooter"
+
+	P.creditsInPageFooter = {
+		{what="Fabric", who="Soft Inc."},
+		{what="Paint",  who="Bob Bobson Co."},
+	}
+end)
 ```
 
 
