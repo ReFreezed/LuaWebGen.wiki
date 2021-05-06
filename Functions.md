@@ -393,7 +393,7 @@ Print a formatted message only once. Meant for preventing too much spam in the c
 ### printObject
 `printObject( ... )`
 
-Better printing of tables (though the function accepts any value).
+[v1.1] Better printing of tables (though the function accepts any value).
 
 Note: Does not print to the log file - only to stdout.
 
@@ -699,7 +699,7 @@ local params = {
 generateFromTemplate("/products/carpets.md", template, params)
 ```
 
-If the `pageInitializer` argument is given, it should be a callback function.
+[v1.1] If the `pageInitializer` argument is given, it should be a callback function.
 It will execute before any embedded code in the template just as if the function's body was the topmost part of the [header code block](Embedding-Lua#header-code-block).
 The function also will be called in the *template* context, so the usual global objects, like [page](Objects#page) or [params](Objects#params), are accessible like normally in a template.
 In other words, this is a good place to update page properties.
