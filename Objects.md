@@ -157,6 +157,7 @@ The relative URL to the current page on the site.
 
 Access data from the *data* folder.
 Type e.g. `data.cats` to retrieve the contents of `data/cats.lua` or `data/cats.toml`.
+Files can be in subfolders (e.g. type `data.foo.bar` to access `data/foo/bar.toml`).
 See [DATA_FILE_EXTENSIONS](Constants#data_file_extensions) for supported data formats.
 
 

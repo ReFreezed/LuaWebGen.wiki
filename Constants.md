@@ -4,7 +4,7 @@ Array of data file extensions that LuaWebGen understands. Currently contains `"l
 
 - `.lua` - Lua files. These must return a value (that's not **nil**).
 - `.toml` - [TOML](https://toml.io/en/) files.
-- `.xml` - XML files. [Penlight](https://stevedonovan.github.io/Penlight/api/topics/06-data.md.html#XML) is used to parse these.
+- `.xml` - XML files. (See the [XML module](XML))
 
 (TODO: Add example usage.)
 

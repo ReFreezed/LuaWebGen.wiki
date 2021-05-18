@@ -21,3 +21,6 @@
 	- [[site|Objects#site]]
 	- [[page|Objects#page]]
 	- [[Other Objects|Objects#other-objects]]
+- Other Info
+	- [[Datetime|Datetime]]
+	- [[XML module|XML]]

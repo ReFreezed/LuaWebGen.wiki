@@ -26,6 +26,8 @@
 - [generatorMeta](#generatormeta)
 - [getBasename](#getbasename)
 - [getCompleteOutputPath](#getcompleteoutputpath)
+- [getDataBinaryParsers](#getdatabinaryparsers)
+- [getDataTextParsers](#getdatatextparsers)
 - [getExtension](#getextension)
 - [getFilename](#getfilename)
 - [getImageDimensions](#getimagedimensions)
@@ -66,35 +68,43 @@
 
 
 ### a
+
 `html = a( url [, label=prettyUrl(url) ] )`
 
 Create a simple HTML `<a>` element.
 
 
 ### ceil
+
 `n = ceil( n )`
 
 Alias for [math.ceil()](http://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
 
 
 ### chooseExistingFile
+
 `path = chooseExistingFile( pathWithoutExtension, extensions )`
 
-Return the path of an existing file with any of the specified extensions. Returns **nil** if no file exists.
+Return the path of an existing file with any of the specified extensions.
+Returns **nil** if no file exists.
 
 
 ### chooseExistingImage
+
 `path = chooseExistingImage( pathWithoutExtension )`
 
-Return the path of an existing image file with any of the specified extensions. Returns **nil** if no image file exists.
+Return the path of an existing image file with any of the specified extensions.
+Returns **nil** if no image file exists.
 
 Short form for `chooseExistingFile(pathWithoutExtension, IMAGE_EXTENSIONS)`.
 
 
 ### cssPrefix
+
 `css = cssPrefix( property, value )`
 
-Quick and dirty way of adding vendor-specific prefixes to a CSS property. Example:
+Quick and dirty way of adding vendor-specific prefixes to a CSS property.
+Example:
 
 ```lua
 local css = cssPrefix("flex", "auto")
@@ -103,6 +113,7 @@ local css = cssPrefix("flex", "auto")
 
 
 ### date
+
 `string = date( format [, time=now ] )`
 
 Alias for [os.date()](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
@@ -110,38 +121,44 @@ Alias for [os.date()](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
 
 
 ### entities
+
 `html = entities( text )`
 
-Encode HTML entities, e.g. `<` to `&lt;`.
+Encode `&`, `<`, `>`, `"` and `'` characters into HTML entities (`&amp;` etc.).
 
 
 ### errorf
+
 `errorf( [ level=1, ] format, ... )`
 
-Trigger an error with a formatted message.
+Raise an error with a formatted message.
 
 Short form for `error(F(format, ...), level)`.
 
 
 ### F
+
 `string = F( format, ... )`
 
 Alias for [string.format()](http://www.lua.org/manual/5.1/manual.html#pdf-string.format).
 
 
 ### fileExists
+
 `bool = fileExists( path )`
 
 Check if a file exists in the *content* folder.
 
 
 ### fileExistsInOutput
+
 `bool = fileExistsInOutput( path [, skipRewriting=false ] )`
 
 Check if a file exists in the *output* folder, optionally without the usual [rewriting](Site-Configuration#rewriteoutputpath) of the path.
 
 
 ### files
+
 `paths = files( folder, [ onlyFilenames=false, ] filenamePattern )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] fileExtensionArray )`<br>
 `paths = files( folder, [ onlyFilenames=false, ] filterFunction )`
@@ -164,24 +181,29 @@ local dogPaths     = files("/animal-files", dogFilter)
 
 
 ### find
+
 `item, index = find( array, attribute, value )`
 
-Get the item in the array whose `attribute` is `value`. Returns **nil** if no item is found.
+Get the item in the array whose `attribute` is `value`.
+Returns **nil** if no item is found.
 
 
 ### findAll
+
 `items = findAll( array, attribute, value )`
 
 Get all items in the array whose `attribute` is `value`.
 
 
 ### floor
+
 `n = floor( n )`
 
 Alias for [math.floor()](http://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
 
 
 ### formatTemplate
+
 `template = formatTemplate( format, valueTable )`
 
 Quick and dirty formatting of a template, presumably before using [generateFromTemplate()](#generatefromtemplate).
@@ -202,8 +224,8 @@ local template = formatTemplate(templateUnformatted, {
 generateFromTemplate("/dogs/info.md", template)
 ```
 
-Note that [generateFromTemplate()](#generatefromtemplate) can take [page parameters](Objects#pageparams) as an argument
-that code blocks in the template can use. So, the above could be written more cleanly like this:
+Note that [generateFromTemplate()](#generatefromtemplate) can take [page parameters](Objects#pageparams) as an argument that code blocks in the template can use.
+So, the above could be written more cleanly like this:
 
 ```lua
 local template = [[
@@ -219,6 +241,7 @@ generateFromTemplate("/dogs/info.md", template, {
 
 
 ### generatorMeta
+
 `html = generatorMeta( [ hideVersion=false ] )`
 
 Get HTML generator meta tag (e.g. `<meta name="generator" content="LuaWebGen 1.0.0">`).
@@ -227,9 +250,11 @@ This should be placed in the `<head>` element.
 
 
 ### getBasename
+
 `basename = getBasename( filename )`
 
-Get the filename without the extension. Example:
+Get the filename without the extension.
+Example:
 
 ```lua
 local basename = getBasename"blog/my-post.html"
@@ -238,12 +263,14 @@ print(basename) -- "my-post"
 
 
 ### getCompleteOutputPath
+
 `pathInCwd = getCompleteOutputPath( path )`
 
-Get the final (possibly rewritten) path for any file path. Example:
+Get the final (possibly rewritten) path for any file path.
+Example:
 
 ```lua
-local path = "/images/dog.png"
+local path      = "/images/dog.png"
 local pathInCwd = getCompleteOutputPath(path)
 print(pathInCwd) -- "output/images/dog.png"
 ```
@@ -253,31 +280,61 @@ print(pathInCwd) -- "output/images/dog.png"
 > `getCompleteOutputPath()` is an exception.
 
 
+### getDataBinaryParsers
+
+`parsers = getDataBinaryParsers( )`
+
+[v1.2] Get all parsers for binary data files (including those defined with [config.dataBinaryParsers](Site-Configuration#databinaryparsers)).
+
+
+### getDataTextParsers
+
+`parsers = getDataTextParsers( )`
+
+[v1.2] Get all parsers for text data files (including those defined with [config.dataTextParsers](Site-Configuration#datatextparsers)).
+Example:
+
+```lua
+local defaultParsers = getDataTextParsers()
+
+config.dataTextParsers = {
+	wlua     = defaultParsers.lua,
+	metainfo = defaultParsers.xml,
+}
+```
+
+
 ### getExtension
+
 `extension = getExtension( path )`
 
 Get the extension part of a path or filename.
 
 
 ### getFilename
+
 `filename = getFilename( path )`
 
 Get the filename part of a path.
 
 
 ### getImageDimensions
+
 `width, height = getImageDimensions( path )`
 
-Get the width and height of an image. Returns **nil** and a message on error.
+Get the width and height of an image.
+Returns **nil** and a message on error.
 
 
 ### getKeys
+
 `keys = getKeys( table )`
 
 Get the keys from a table.
 
 
 ### getOutputtedFiles
+
 `fileInfos = getOutputtedFiles( )`
 
 Get an array with information about outputted files/pages.
@@ -289,6 +346,7 @@ Each item is a table with these fields:
 
 
 ### img
+
 `html = img( url [, alt="", title ] )`<br>
 `html = img( url [, alt="", useAltAsTitle=false ] )`
 
@@ -296,42 +354,50 @@ Create a simple HTML `<img>` element.
 
 
 ### indexOf
+
 `index = indexOf( array, value )`
 
-Get the index of a value in an array. Returns **nil** if the value was not found.
+Get the index of a value in an array.
+Returns **nil** if the value was not found.
 
 
 ### ipairsr
+
 `for index, value in ipairsr( array ) do`
 
 Iterate backwards through an array.
 
 
 ### isAny
+
 `bool = isAny( valueToCompare, value1, value2, ... )`
 
 Compare a value against a set of values.
 
 
 ### markdown
+
 `html = markdown( markdownText )`
 
 Convert Markdown to HTML.
 
 
 ### max
+
 `n = max( n1, n2, ... )`
 
 Alias for [math.max()](http://www.lua.org/manual/5.1/manual.html#pdf-math.max).
 
 
 ### min
+
 `n = min( n1, n2, ... )`
 
 Alias for [math.min()](http://www.lua.org/manual/5.1/manual.html#pdf-math.min).
 
 
 ### newStringBuilder
+
 `stringBuilder = newStringBuilder( )`
 
 Create a handy string builder object, like so:
@@ -350,12 +416,14 @@ local html = b() -- No arguments returns the concatenated string.
 
 
 ### now
+
 `datetime = now( )`
 
 Get the current date and time as a [datetime](Datetime) string.
 
 
 ### pairsSorted
+
 `for key, value in pairsSorted( table ) do`
 
 Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table,
@@ -364,9 +432,11 @@ Note that the function does not detect additions or removals of table fields dur
 
 
 ### prettyUrl
+
 `text = prettyUrl( url )`
 
-Make a URL look nice for displaying as text. Example:
+Make a URL look nice for displaying as text.
+Example:
 
 ```lua
 local url   = "https://www.animals.com/dogs/"
@@ -379,18 +449,22 @@ Also see [a()](#a).
 
 
 ### printf
+
 `printf( format, ... )`
 
 Short form for `print(F(format, ...))`.
 
 
 ### printfOnce
+
 `printfOnce( format, ... )`
 
-Print a formatted message only once. Meant for preventing too much spam in the console/log.
+Print a formatted message only once.
+Meant for preventing too much spam in the console/log.
 
 
 ### printObject
+
 `printObject( ... )`
 
 [v1.1] Better printing of tables (though the function accepts any value).
@@ -399,24 +473,30 @@ Note: Does not print to the log file - only to stdout.
 
 
 ### printOnce
+
 `printOnce( ... )`
 
-Print value(s) only once. Meant for preventing too much spam in the console/log.
+Print value(s) only once.
+Meant for preventing too much spam in the console/log.
 
 
 ### removeItem
+
 `removeItem( array, value1, ... )`
 
-Remove one or more values from an array. Does not remove duplicate values.
+Remove one or more values from an array.
+Does not remove duplicate values.
 
 
 ### round
+
 `number = round( number )`
 
 Round a number.
 
 
 ### sortNatural
+
 `array = sortNatural( array [, attribute ] )`
 
 [Naturally sort](https://en.wikipedia.org/wiki/Natural_sort_order) an array of strings.
@@ -438,9 +518,11 @@ sortNatural(objects, "type")
 
 
 ### split
+
 `parts = split( string, separatorPattern [, startIndex=1, plain=false ] )`
 
-Split a string by a pattern. Example:
+Split a string by a pattern.
+Example:
 
 ```lua
 local dogs = split("Fido,Grumpy,The Destroyer", ",")
@@ -448,6 +530,7 @@ local dogs = split("Fido,Grumpy,The Destroyer", ",")
 
 
 ### thumb
+
 `html = thumb( imagePath, thumbWidth [, thumbHeight ] [, isLink=false ] )`
 
 Create a thumbnail from an image and get HTML code for showing the thumbnail.
@@ -465,12 +548,14 @@ Example:
 
 
 ### toDatetime
+
 `datetime = toDatetime( time )`
 
 Convert a time number to a [datetime](Datetime) string.
 
 
 ### toLua
+
 `luaString = toLua( value )`
 
 Convert a value to a Lua literal.
@@ -488,9 +573,11 @@ assert(valueBefore == valueAfter)
 
 
 ### toTime
+
 `time = toTime( datetime )`
 
-Convert a [datetime](Datetime) to a normal time number value that standard libraries understand. Example:
+Convert a [datetime](Datetime) to a normal time number value that standard libraries understand.
+Example:
 
 ```lua
 local time        = toTime(page.publishDate)
@@ -499,18 +586,21 @@ local publishYear = os.date("%Y", time)
 
 
 ### trim
+
 `string = trim( string )`
 
 Remove surrounding whitespace from a string.
 
 
 ### trimNewlines
+
 `string = trimNewlines( string )`
 
 Remove surrounding newlines from a string.
 
 
 ### url
+
 `encodedString = url( urlString )`
 
 Percent-encode a URL (spaces become `%20` etc.).
@@ -524,12 +614,14 @@ Percent-encode a URL (spaces become `%20` etc.).
 
 
 ### urlAbs
+
 `encodedString = urlAbs( urlString )`
 
 Same as [url()](#url) but also prepends [site.baseUrl](Objects#sitebaseurl) to relative URLs, making them absolute.
 
 
 ### urlExists
+
 `bool = urlExists( url )`
 
 Check that a file for the URL exists.
@@ -549,9 +641,11 @@ end
 
 
 ### urlize
+
 `urlPart = urlize( string )`
 
-Make a string look like a URL. Useful e.g. when converting page titles to URL slugs.
+Make a string look like a URL.
+Useful e.g. when converting page titles to URL slugs.
 
 ```lua
 urlize("Hello, big world!") -- "hello-big-world"
@@ -559,6 +653,7 @@ urlize("Hello, big world!") -- "hello-big-world"
 
 
 ### validateUrls
+
 `validateUrls( urls )`
 
 Check that files for multiple URLs exist, and trigger an error if any don't exist.
@@ -577,15 +672,19 @@ end
 
 
 ### warning
+
 `warning( message )`
 
-Prints a big warning message to the console. Nothing else happens.
+Prints a big warning message to the console.
+Nothing else happens.
 
 
 ### warningOnce
+
 `warningOnce( message )`
 
-Prints a big warning message to the console once only. Nothing else happens.
+Prints a big warning message to the console once only.
+Nothing else happens.
 
 
 
@@ -612,9 +711,12 @@ There are currently 3 *contexts* where code can run:
 
 
 ### echo
+
 `echo( string )`
 
-Output a string from a template. HTML entities are encoded automatically. Available in templates.
+Output a string from a template.
+HTML entities are encoded automatically.
+Available in templates.
 Also, see [echoRaw()](#echoraw).
 
 > **Note:** This function is used under the hood and it's often not necessary to call it manually.
@@ -626,18 +728,21 @@ Also, see [echoRaw()](#echoraw).
 
 
 ### echof
+
 `echof( format, ... )`
 
 Short form for `echo(F(format, ...))`.
 
 
 ### echofRaw
+
 `echofRaw( format, ... )`
 
 Short form for `echoRaw(F(format, ...))`.
 
 
 ### echoRaw
+
 `echoRaw( string )`
 
 Like [echo()](#echo), output a string from a template, except HTML entities don't become encoded in this string.
@@ -663,6 +768,7 @@ echoRaw("a < b") -- Output is "a < b"
 
 
 ### generateFromTemplate
+
 `page = generateFromTemplate( path, templateString )`<br>
 `page = generateFromTemplate( path, templateString, pageParameters )`<br>
 `page = generateFromTemplate( path, templateString, pageInitializer )`<br>
@@ -724,6 +830,7 @@ end)
 
 
 ### include
+
 `html = include( filename )`
 
 Get the result of a HTML template from the *layouts* folder.
@@ -733,6 +840,7 @@ Available in templates.
 
 
 ### isCurrentUrl
+
 `bool = isCurrentUrl( url )`
 
 Check if the relative URL of the current page is `url`.
@@ -747,6 +855,7 @@ You've reached the end!
 
 
 ### isCurrentUrlBelow
+
 `bool = isCurrentUrlBelow( urlPrefix )`
 
 Check if the relative URL of the current page starts with `urlPrefix`.
@@ -761,11 +870,13 @@ Example:
 
 
 ### lock
+
 `lock( )`
 
 Prevent further changes to page properties, such as [page.isDraft](Objects#pageisdraft) and [page.publishDate](Objects#pagepublishdate).
 This allows the current page to be referenced elsewhere (e.g. in index pages) even during it's generation, preventing circular dependencies.
-Also see [config.autoLockPages](Site-Configuration#autolockpages). Example:
+Also see [config.autoLockPages](Site-Configuration#autolockpages).
+Example:
 
 ```
 {{
@@ -777,9 +888,12 @@ page.title = "Sly Turtles" -- Error!
 
 
 ### outputRaw
+
 `outputRaw( path, contents )`
 
-Output any data to a file in the *output* folder. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after). Example:
+Output any data to a file in the *output* folder.
+Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
+Example:
 
 ```lua
 outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
@@ -787,20 +901,24 @@ outputRaw("/docs/versions.txt", "Version 1\nReleased: 2002-10-16\n")
 
 
 ### preserveRaw
+
 `preserveRaw( path )`
 
 Prevent a previously [outputted raw file](#outputraw) from being cleaned out from the *output* folder after the site generation is done.
-This function makes it possible to not having to call [outputRaw()](#outputraw) every time the site builds which could
-decrease build time. Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
+This function makes it possible to not having to call [outputRaw()](#outputraw) every time the site builds which could decrease build time.
+Available in [config.before()](Site-Configuration#before) and [config.after()](Site-Configuration#after).
 
 > **Note:** This functionality is automatically used for all non-template files (like images or JavaScript files) in the *content* folder.
 
 
 ### subpages
+
 `pages = subpages( [ allowCurrentPageToBeIncluded=false ] )`
 
 Recursively get all pages in the current folder and below, sorted by [page.publishDate](Objects#pagepublishdate).
-Intended for index pages, but can be used anywhere. Available in templates. Example:
+Intended for index pages, but can be used anywhere.
+Available in templates.
+Example:
 
 ```markdown
 # Blog Archive

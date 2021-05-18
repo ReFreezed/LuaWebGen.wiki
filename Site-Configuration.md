@@ -12,6 +12,8 @@ The file is expected to return a table with any of these fields:
 - [ignorePaths](#ignorepaths)
 - [types](#types)
 - [processors](#processors)
+- [dataTextParsers](#datatextparsers)
+- [dataBinaryParsers](#databinaryparsers)
 - [rewriteOutputPath](#rewriteoutputpath)
 - [rewriteExcludes](#rewriteexcludes)
 - [autoLockPages](#autolockpages)
@@ -114,6 +116,60 @@ config.processors["css"] = function(css)
 	return css
 end
 ```
+
+
+### dataTextParsers
+
+[v1.2] Data with text data parsers, with file extensions as keys and function as values.
+When data is accessed from the *data* folder (through the [data](Objects#data) object) the appropriate function from this table will be called.
+Functions should have this signature:
+
+`luaValue = function( textDataString, pathInCwd )`
+
+The returned value must not be **nil**.
+
+Unlike [dataBinaryParsers()](#databinaryparsers), the data strings will have normalized line endings (so they will always use newlines).
+It is assumed the files are ASCII compatible (like UTF-8).
+
+Example:
+
+```lua
+-- config.lua
+config.dataTextParsers = {
+	keys_and_values = function(s)
+		local t = {}
+		for line in s:gmatch"[^\n]+" do
+			local k, v = line:match"^(%S+)%s*=%s*(.*)$"
+			if k then  t[k] = v  end
+		end
+		return t
+	end,
+}
+
+-- data/dog.keys_and_values
+size     = small
+cuteness = 9001
+
+-- content/dog.md
+Dog cuteness is {{ data.dog.cuteness }}!
+```
+
+See [DATA_FILE_EXTENSIONS](Constants#data_file_extensions) for data formats that already have parsers.
+Also see [dataBinaryParsers()](#databinaryparsers).
+
+
+### dataBinaryParsers
+
+[v1.2] Data with binary data parsers, with file extensions as keys and function as values.
+When data is accessed from the *data* folder (through the [data](Objects#data) object) the appropriate function from this table will be called.
+Functions should have this signature:
+
+`luaValue = function( binaryDataString, pathInCwd )`
+
+The returned value must not be **nil**.
+
+See [DATA_FILE_EXTENSIONS](Constants#data_file_extensions) for data formats that already have parsers.
+Also see [dataTextParsers()](#datatextparsers).
 
 
 ### rewriteOutputPath

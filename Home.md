@@ -62,22 +62,21 @@ For example, the file `content/blog/post.md` will be processed and written to
 
 ### content/index.html
 
-The `index.html` or `index.md` file is the homepage for the website. It's
-probably a good idea to have one of these.
+The `index.html` or `index.md` file is the homepage for the website.
+It's probably a good idea to have one of these.
 
 
 ### data
 
-This folder acts like a database, or a repository containing global values. It
-can contain `.lua`, `.toml` and `.xml` files.
+This folder acts like a database, or a repository containing global values.
+It can contain `.lua`, `.toml` and `.xml` files.
 (See the [data](Objects#data) object for more info.)
 
 
 ### layouts
 
-This folder contains templates in the form of `.html` files that comprise all
-parts of webpages except for the [content](Objects#pagecontent) itself. Each
-page can specify what [layout](Objects#pagelayout) they should use.
+This folder contains templates in the form of `.html` files that comprise all parts of webpages except for the [content](Objects#pagecontent) itself.
+Each page can specify what [layout](Objects#pagelayout) they should use.
 
 
 ### layouts/page.html
@@ -87,30 +86,30 @@ This is the [default layout](Objects#sitedefaultlayout) template used for pages.
 
 ### logs
 
-This folder contains build log files. A new file is written each time the
-website is built. These include everything that's been
-[printed](https://www.lua.org/manual/5.1/manual.html#pdf-print).
+This folder contains build log files.
+A new file is written each time the website is built.
+These include everything that's been [printed](https://www.lua.org/manual/5.1/manual.html#pdf-print).
 
 
 ### output
 
-When building the website, this is where all processed files end up. These are
-the files that should be uploaded to your server.
+When building the website, this is where all processed files end up.
+These are the files that should be uploaded to your server.
 
 
 ### scripts
 
-This folder contains `.lua` files defining global functions. If you try to
-call `foo()` from your code then `scripts/foo.lua` will load. Each script must
-return a function.
+This folder contains `.lua` files defining global functions.
+If you try to call `foo()` from your code then `scripts/foo.lua` will load.
+(Files can be in subfolders, so calling e.g. `abc.xyz()` will load `scripts/abc/xyz.lua`.)
+Script files must return a function.
 
 
 ### config.lua
 
-The [config.lua](Site-Configuration) file contains site-specific information,
-like the website's title and base URL. It can also define functions to be
-called at different points during the build process (e.g. before or after the
-processing of *content* files).
+The [config.lua](Site-Configuration) file contains site-specific information, like the website's title and base URL.
+It can also define functions to be called at different points during the build process
+(e.g. before or after the processing of *content* files).
 
 
 
