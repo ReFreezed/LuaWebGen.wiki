@@ -120,7 +120,7 @@ end
 
 ### dataTextParsers
 
-[v1.2] Data with text data parsers, with file extensions as keys and function as values.
+<small>[v1.2]</small> Data with text data parsers, with file extensions as keys and function as values.
 When data is accessed from the *data* folder (through the [data](Objects#data) object) the appropriate function from this table will be called.
 Functions should have this signature:
 
@@ -160,7 +160,7 @@ Also see [dataBinaryParsers()](#databinaryparsers).
 
 ### dataBinaryParsers
 
-[v1.2] Data with binary data parsers, with file extensions as keys and function as values.
+<small>[v1.2]</small> Data with binary data parsers, with file extensions as keys and function as values.
 When data is accessed from the *data* folder (through the [data](Objects#data) object) the appropriate function from this table will be called.
 Functions should have this signature:
 

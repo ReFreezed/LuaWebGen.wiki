@@ -284,14 +284,14 @@ print(pathInCwd) -- "output/images/dog.png"
 
 `parsers = getDataBinaryParsers( )`
 
-[v1.2] Get all parsers for binary data files (including those defined with [config.dataBinaryParsers](Site-Configuration#databinaryparsers)).
+<small>[v1.2]</small> Get all parsers for binary data files (including those defined with [config.dataBinaryParsers](Site-Configuration#databinaryparsers)).
 
 
 ### getDataTextParsers
 
 `parsers = getDataTextParsers( )`
 
-[v1.2] Get all parsers for text data files (including those defined with [config.dataTextParsers](Site-Configuration#datatextparsers)).
+<small>[v1.2]</small> Get all parsers for text data files (including those defined with [config.dataTextParsers](Site-Configuration#datatextparsers)).
 Example:
 
 ```lua
@@ -467,7 +467,7 @@ Meant for preventing too much spam in the console/log.
 
 `printObject( ... )`
 
-[v1.1] Better printing of tables (though the function accepts any value).
+<small>[v1.1]</small> Better printing of tables (though the function accepts any value).
 
 Note: Does not print to the log file - only to stdout.
 
@@ -805,7 +805,7 @@ local params = {
 generateFromTemplate("/products/carpets.md", template, params)
 ```
 
-[v1.1] If the `pageInitializer` argument is given, it should be a callback function.
+<small>[v1.1]</small> If the `pageInitializer` argument is given, it should be a callback function.
 It will execute before any embedded code in the template just as if the function's body was the topmost part of the [header code block](Embedding-Lua#header-code-block).
 The function also will be called in the *template* context, so the usual global objects, like [page](Objects#page) or [params](Objects#params), are accessible like normally in a template.
 In other words, this is a good place to update page properties.
