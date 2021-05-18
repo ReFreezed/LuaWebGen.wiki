@@ -1,4 +1,4 @@
-<small>[v1.2]</small> The XML module, available through the `xml` global, handles XML data parsing and contains XML-related functionality.
+<small>[v1.2]</small> The XML module, available through the `xml` global, handles XML data parsing and contains XML and HTML related functionality.
 
 > **Note:** The API is very similar to [Penlight's](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML).
 > Most functions have new names, but the Penlight names also work.
