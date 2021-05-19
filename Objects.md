@@ -3,6 +3,8 @@ These are global objects.
 - [site](#site)
 - [page](#page)
 - [Other Objects](#other-objects)
+	- [data](#data)
+	- [params](#params)
 
 ---
 
@@ -38,6 +40,8 @@ The title of the website.
 
 ## `page`
 
+Note that all fields become read-only after the page content has been generated (or after [lock()](Functions#lock) has been called).
+
 
 ### page.aliases
 
@@ -56,7 +60,8 @@ page.aliases = {"/how-to-make-omelet/", "/omelet-tutorial/"}
 
 ### page.content
 
-The HTML contents of the current page. Available in layouts. Example:
+[readonly]
+The HTML contents of the current page. Available in layouts (empty otherwise). Example:
 
 ```html
 <!-- layouts/page.html -->
@@ -86,16 +91,19 @@ Drafts are excluded from the building process (unless the [--drafts](Command-Lin
 
 ### page.isHome
 
+[readonly]
 If the current page is the root index page, aka the homepage.
 
 
 ### page.isIndex
 
+[readonly]
 If the current page is an index page.
 
 
 ### page.isPage
 
+[readonly]
 If the current page is in fact a page. This value is **true** for HTML/Markdown files, and **false** for CSS files for example.
 
 
@@ -115,12 +123,15 @@ Setting this to an empty string will make the page not use any layout.
 
 ### page.params
 
+[readonly]
 Table for storing any custom data you want.
 Also see the [params/P](#params) aliases.
+Note that while the table itself cannot be swapped out, fields of the table can be updated freely.
 
 
 ### page.permalink
 
+[readonly]
 The permanent URL for the current page.
 This URL is absolute.
 
@@ -135,6 +146,7 @@ See [[datetime|Datetime]] for the date format.
 
 ### page.redirectionTarget
 
+[readonly]
 On [redirection pages](Site-Configuration#redirectionlayout), this value is
 set to the redirection target URL. Otherwise, it's empty.
 
@@ -146,6 +158,7 @@ The title of the current page. Every page should update this value.
 
 ### page.url
 
+[readonly]
 The relative URL to the current page on the site.
 
 

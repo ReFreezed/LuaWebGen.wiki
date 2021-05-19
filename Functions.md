@@ -753,7 +753,7 @@ echo   ("a < b") -- Output is "a &lt; b"
 echoRaw("a < b") -- Output is "a < b"
 ```
 
-> **Note:** In templates, if an echo function isn't used then HTML entities are
+> **Note:** In templates, if an *echo* function isn't used then HTML entities are
 > sometimes encoded and sometimes not - LuaWebGen tries to be smart about it:
 > ```
 > {{ "<br>" }}            -- Output is "<br>"
