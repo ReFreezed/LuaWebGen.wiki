@@ -139,9 +139,9 @@ A code block at the top of the page is commonly used as a place for setting page
 
 ```md
 {{
-page.title       = "Cool Dogs"
-page.publishDate = "1999-06-29 15:00"
-page.layout      = "minimal"
+page.title  = "Cool Dogs"
+page.date   = "1999-06-29 15:00"
+page.layout = "minimal"
 }}
 
 ## Golder Retriever

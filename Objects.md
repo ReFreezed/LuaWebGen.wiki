@@ -29,7 +29,8 @@ Setting this to an empty string will make pages use no layout by default.
 
 ### site.languageCode
 
-The code for the language of the website, e.g. `"dk"`. (This doesn't do much yet, but will be used for i18n in the future.)
+The code for the language of the website, e.g. `"dk"`.
+(This doesn't do much yet, but will be used for i18n in the future.)
 
 
 ### site.title
@@ -104,7 +105,8 @@ If the current page is an index page.
 ### page.isPage
 
 [readonly]
-If the current page is in fact a page. This value is **true** for HTML/Markdown files, and **false** for CSS files for example.
+If the current page is in fact a page.
+This value is **true** for HTML/Markdown files, and **false** for CSS files for example.
 
 
 ### page.isSpecial
@@ -138,22 +140,23 @@ This URL is absolute.
 
 ### page.publishDate
 
-What date the page is published.
+What date the page was, or is going to be, published.
 If the date is in the future then the page is excluded from the build process.
-The default value is the value of [page.date](#pagedate).
+If this isn't set then the value of [page.date](#pagedate) is used.
 See [[datetime|Datetime]] for the date format.
 
 
 ### page.redirectionTarget
 
 [readonly]
-On [redirection pages](Site-Configuration#redirectionlayout), this value is
-set to the redirection target URL. Otherwise, it's empty.
+On [redirection pages](Site-Configuration#redirectionlayout), this value is set to the redirection target URL.
+Otherwise, it's empty.
 
 
 ### page.title
 
-The title of the current page. Every page should update this value.
+The title of the current page.
+Every page should update this value.
 
 
 ### page.url

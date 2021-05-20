@@ -576,7 +576,7 @@ assert(valueBefore == valueAfter)
 
 `time = toTime( datetime )`
 
-Convert a [datetime](Datetime) to a normal time number value that standard libraries understand.
+Convert a [datetime](Datetime) string to a normal time number value that standard libraries understand.
 Example:
 
 ```lua
@@ -886,6 +886,8 @@ page.title = "Sly Turtles" -- Error!
 }}
 ```
 
+*TODO: Add a better example.*
+
 
 ### outputRaw
 
@@ -924,7 +926,7 @@ Example:
 # Blog Archive
 
 {{ fori page in subpages() }}
-- [{{ page.publishDate }} {{ page.title }}]({{ page.url }})
+- [{{ os.date("%Y-%m-%d", toTime(page.publishDate)) }} {{ page.title }}]({{ page.url }})
 {{ end }}
 ```
 
