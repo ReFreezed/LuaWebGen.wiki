@@ -88,16 +88,19 @@ config.ignorePaths = {
 ### types
 
 Table of template file types, with file extensions as keys and file types as values.
-Valid types are `"markdown"`, `"html"` and `"othertemplate"`.
+Valid types are `"markdown"`, `"html"`, `"xml"` and `"othertemplate"`.
 
-`"markdown"` and `"html"` templates are considered to be actual pages ([page.isPage](Objects#page) is **true**).
+`"markdown"` and `"html"` templates are considered to be actual pages ([page.isPage](Objects#pageispage) is **true**).
 
 ```lua
 -- Default table:
 config.types = {
-	["md"]   = "markdown",
-	["html"] = "html",
-	["css"]  = "othertemplate",
+	["md"]       = "markdown",
+	["markdown"] = "markdown",
+	["html"]     = "html",
+	["htm"]      = "html",
+	["xml"]      = "xml", -- For e.g. RSS feeds and sitemaps.
+	["css"]      = "othertemplate",
 }
 ```
 

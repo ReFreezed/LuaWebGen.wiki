@@ -20,7 +20,7 @@ Here are some words and phrases used throughout the documentation.
 - **[Markdown](https://en.wikipedia.org/wiki/Markdown)** - This is a markup language that can be used as a more light-weight alternative to HTML for pages. By default, these files use `.md` as file extension.
 - **[Page](Objects#page)** - A page is, by default, a `.html` or `.md` file in the *content* folder.
 - **[Permalink](Objects#pagepermalink)** - A permalink, or permanent link, is simply the absolute URL to a page or other resource.
-- **Template** - A template is, by default, a `.html`, `.md` or `.css` file that can have embedded Lua code. All pages are templates, but not all templates are pages (e.g. `.css` files). These files exist in the *content* and *layout* folders.
+- **Template** - A template is, by default, a `.html`, `.md`, `.xml` or `.css` file that can have embedded Lua code. All pages are templates, but not all templates are pages (e.g. CSS files). These files exist in the *content* and *layout* folders.
 - **Webpage** - A webpage is a `.html` file in the *output* folder.
 
 
@@ -31,9 +31,9 @@ LuaWebGen expects this folder structure for a website project:
 
 ```
 my-website/             -- Root of the website project.
-    content/            -- All website content, including pages, images, CSS and JavaScript files.
+    content/            -- All website content, including pages, RSS feeds, images, CSS and JavaScript files.
         index.(html|md) -- Homepage.
-    data/               -- Optional data folder. Can contain Lua, TOML and XML files.
+    data/               -- Optional data folder. Can contain Lua, TOML, JSON and XML files.
     layouts/            -- All HTML layout templates.
         page.html       -- Default page layout template.
     logs/               -- Automatically created log file folder.
@@ -54,7 +54,7 @@ Everything in the *content* folder will be processed and end up in the *output* 
 
 ### content
 
-This folder contains all website content, including pages, images, CSS and JavaScript files.
+This folder contains all website content, including pages, RSS feeds, images, CSS and JavaScript files.
 The file and folder structure inside this folder represents where things will be in the built website.
 For example, the file `content/blog/post.md` will be processed and written to
 `output/blog/post/index.html` and get the URL `http://www.example.com/blog/post/`.
@@ -69,7 +69,7 @@ It's probably a good idea to have one of these.
 ### data
 
 This folder acts like a database, or a repository containing global values.
-It can contain `.lua`, `.toml` and `.xml` files.
+It can contain `.json`, `.lua`, `.toml` and `.xml` files.
 (See the [data](Objects#data) object for more info.)
 
 
@@ -104,6 +104,8 @@ If you try to call `foo()` from your code then `scripts/foo.lua` will load.
 (Files can be in subfolders, so calling e.g. `abc.xyz()` will load `scripts/abc/xyz.lua`.)
 Script files must return a function.
 
+(Also see the [scripts](Objects#scripts) object.)
+
 
 ### config.lua
 
@@ -134,8 +136,16 @@ This is the sequence of steps performed by the program when building a website:
 <sup>[2]</sup> Files in the *content* folder will be processed in this order:
 
 1. Non-templates (images, JavaScript files, etc.).
-2. Non-page templates (CSS files).
+2. Non-page templates (CSS and XML files).
 3. Pages (HTML and Markdown files).
+
+> Note that a non-page template may trigger generation of pages prematurely (e.g. by calling [subpages()](Functions#subpages)).
+
+Pages will be generated in two steps:
+first the content of the page (from the file in the *content* folder),
+then the [layout](Objects#pagelayout) (which will insert the [result](Objects#pagecontent) from the first step into itself).
+It's possible for a page to say no layout should be used, in which case there's only one step.
+Templates that aren't pages (CSS and XML files) use no layout and thus also only have one step.
 
 
 

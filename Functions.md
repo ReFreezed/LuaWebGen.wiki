@@ -11,6 +11,7 @@
 - [ceil](#ceil)
 - [chooseExistingFile](#chooseexistingfile)
 - [chooseExistingImage](#chooseexistingimage)
+- [clampArray](#clampArray)
 - [cssPrefix](#cssprefix)
 - [date](#date)
 - [entities](#entities)
@@ -30,13 +31,17 @@
 - [getDataTextParsers](#getdatatextparsers)
 - [getExtension](#getextension)
 - [getFilename](#getfilename)
+- [getGeneratedPages](#getgeneratedpages)
 - [getImageDimensions](#getimagedimensions)
 - [getKeys](#getkeys)
 - [getOutputtedFiles](#getoutputtedfiles)
+- [gmatchAndBetween](#gmatchandbetween)
 - [img](#img)
 - [indexOf](#indexof)
 - [ipairsr](#ipairsr)
 - [isAny](#isany)
+- [isValueHtml](#isvaluehtml)
+- [json.parse](#jsonparse)
 - [markdown](#markdown)
 - [max](#max)
 - [min](#min)
@@ -52,9 +57,11 @@
 - [round](#round)
 - [sortNatural](#sortnatural)
 - [split](#split)
+- [summarize](#summarize)
 - [thumb](#thumb)
 - [toDatetime](#todatetime)
 - [toLua](#tolua)
+- [toml.parse](#tomlparse)
 - [toTime](#totime)
 - [trim](#trim)
 - [trimNewlines](#trimnewlines)
@@ -97,6 +104,23 @@ Return the path of an existing image file with any of the specified extensions.
 Returns **nil** if no image file exists.
 
 Short form for `chooseExistingFile(pathWithoutExtension, IMAGE_EXTENSIONS)`.
+
+
+### clampArray
+
+`array = clampArray( array, length )`
+
+<small>[v1.3]</small>
+Remove all items from *array* after the given length.
+Example:
+
+```md
+# Latest Posts
+
+{{ fori subpage in clampArray(subpages(), 3) }}
+- {{ subpage.title }}
+{{ end }}
+```
 
 
 ### cssPrefix
@@ -284,14 +308,16 @@ print(pathInCwd) -- "output/images/dog.png"
 
 `parsers = getDataBinaryParsers( )`
 
-<small>[v1.2]</small> Get all parsers for binary data files (including those defined with [config.dataBinaryParsers](Site-Configuration#databinaryparsers)).
+<small>[v1.2]</small>
+Get all parsers for binary data files (including those defined with [config.dataBinaryParsers](Site-Configuration#databinaryparsers)).
 
 
 ### getDataTextParsers
 
 `parsers = getDataTextParsers( )`
 
-<small>[v1.2]</small> Get all parsers for text data files (including those defined with [config.dataTextParsers](Site-Configuration#datatextparsers)).
+<small>[v1.2]</small>
+Get all parsers for text data files (including those defined with [config.dataTextParsers](Site-Configuration#datatextparsers)).
 Example:
 
 ```lua
@@ -316,6 +342,14 @@ Get the extension part of a path or filename.
 `filename = getFilename( path )`
 
 Get the filename part of a path.
+
+
+### getGeneratedPages
+
+`pages = getGeneratedPages( )`
+
+<small>[v1.3]</small>
+Get an array with all [pages](Objects#page) that has finished generating.
 
 
 ### getImageDimensions
@@ -345,6 +379,35 @@ Each item is a table with these fields:
 - `sourcePath`: Path to the file in the *content* folder that triggered the creation of the written file (if there was one - otherwise this is an empty string).
 
 
+### gmatchAndBetween
+
+`for position, isMatch, capture1, capture2, ... in gmatchAndBetween( string, pattern )`
+
+<small>[v1.3]</small>
+Match strings like [string.gmatch()](https://www.lua.org/manual/5.1/manual.html#pdf-string.gmatch) but also capture the strings between the matches.
+If *isMatch* is **false** then *capture1* is the string between the last match and the next. (This string is never empty.)
+Example:
+
+```lua
+local text = "The year 2099 is going to be 1337"
+
+-- Highlight numbers and make other text small.
+for position, isMatch, numberOrStringBetween in gmatchAndBetween(text, "%d+") do
+	if isMatch then
+		local number = numberOrStringBetween
+		echoRaw("<strong>")
+		echo(number)
+		echoRaw("</strong>")
+	else
+		local stringBetween = numberOrStringBetween
+		echoRaw("<small>")
+		echo(stringBetween)
+		echoRaw("</small>")
+	end
+end
+```
+
+
 ### img
 
 `html = img( url [, alt="", title ] )`<br>
@@ -363,7 +426,7 @@ Returns **nil** if the value was not found.
 
 ### ipairsr
 
-`for index, value in ipairsr( array ) do`
+`for index, value in ipairsr( array )`
 
 Iterate backwards through an array.
 
@@ -373,6 +436,39 @@ Iterate backwards through an array.
 `bool = isAny( valueToCompare, value1, value2, ... )`
 
 Compare a value against a set of values.
+
+
+### isValueHtml
+
+`bool = isValueHtml( value )`
+
+<small>[v1.3]</small>
+Check if a value is a string, and that it looks like HTML code.
+
+> This function is used under the hood by [echoSmart()](#echosmart), and by extension `{{valueExpression}}`.
+
+
+### json.parse
+
+`value = json.parse( jsonString [, filePathForErrorMessages ] )`
+
+<small>[v1.3]</small>
+Parse a string containing JSON.
+Returns **nil** and a message on error.
+Note that the function may return false or nil on success, if that's what jsonString contains.
+Example:
+
+```lua
+local t = json.parse[[
+{
+	"foo": ["bar", false],
+	"pi": 3.14
+}
+]]
+print(t.foo[1]) -- bar
+```
+
+> This is currently the only function available in the global `json` object.
 
 
 ### markdown
@@ -424,7 +520,7 @@ Get the current date and time as a [datetime](Datetime) string.
 
 ### pairsSorted
 
-`for key, value in pairsSorted( table ) do`
+`for key, value in pairsSorted( table )`
 
 Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table,
 but in alphabetic order of the keys ([sorted naturally](https://en.wikipedia.org/wiki/Natural_sort_order)).
@@ -467,7 +563,8 @@ Meant for preventing too much spam in the console/log.
 
 `printObject( ... )`
 
-<small>[v1.1]</small> Better printing of tables (though the function accepts any value).
+<small>[v1.1]</small>
+Better printing of tables (though the function accepts any value).
 
 Note: Does not print to the log file - only to stdout.
 
@@ -529,6 +626,35 @@ local dogs = split("Fido,Grumpy,The Destroyer", ",")
 ```
 
 
+
+### summarize
+
+`html = summarize( html, maxCharacters [, keepSomeElements=false ] )`
+
+<small>[v1.3]</small>
+Limit the amount of text and restrict allowed tags in an HTML string.
+The result can be used e.g. as the description for an item in an RSS feed.
+
+If *keepSomeElements* is **true** then elements like `<a>`, `<em>`, `<code>`, `<img>` and `<svg>` are preserved.
+Elements like `<br>` and `<bdo>`, and any occurrences of the `dir` attribute, are always preserved.
+
+Example for an RSS feed:
+
+```xml
+{{ fori subpage in clampArray(subpages(), 15) }}
+	{{ if not subpage.isIndex }}
+	<item>
+		<title>{{ subpage.title }}</title>
+		<description><![CDATA[{{ summarize(subpage.content, 400, true) }}]]></description>
+		<pubDate>{{ os.date("!%a, %d %b %Y %H:%M:%S GMT", toTime(subpage.publishDate)) }}</pubDate>
+		<link>{{ url(subpage.permalink) }}</link>
+		<guid>{{ url(subpage.permalink) }}</guid>
+	</item>
+	{{ end }}
+{{ end }}
+```
+
+
 ### thumb
 
 `html = thumb( imagePath, thumbWidth [, thumbHeight ] [, isLink=false ] )`
@@ -570,6 +696,28 @@ local chunk       = loadstring(luaCode)
 local valueAfter  = chunk()
 assert(valueBefore == valueAfter)
 ```
+
+
+### toml.parse
+
+`table = toml.parse( tomlString [, filePathForErrorMessages ] )`
+
+<small>[v1.3]</small>
+Parse a string containing [TOML](https://toml.io/en/).
+Returns **nil** and a message on error.
+Example:
+
+```lua
+local t = toml.parse[=[
+[[people]]
+name="Alex"
+[[people]]
+name="Jenny"
+]=]
+print(t.people[2].name) -- Jenny
+```
+
+> This is currently the only function available in the global `toml` object.
 
 
 ### toTime
@@ -694,6 +842,7 @@ Nothing else happens.
 - [echof](#echof)
 - [echofRaw](#echofraw)
 - [echoRaw](#echoraw)
+- [echoSmart](#echosmart)
 - [generateFromTemplate](#generatefromtemplate)
 - [include](#include)
 - [isCurrentUrl](#iscurrenturl)
@@ -712,12 +861,12 @@ There are currently 3 *contexts* where code can run:
 
 ### echo
 
-`echo( string )`
+`echo( value )`
 
-Output a string from a template.
-HTML entities are encoded automatically.
+Output a string (or any other kind of value) from a template.
+HTML entities are encoded automatically in HTML and XML files.
+In other types of templates this function behaves exactly like [echoRaw()](#echoraw).
 Available in templates.
-Also, see [echoRaw()](#echoraw).
 
 > **Note:** This function is used under the hood and it's often not necessary to call it manually.
 > For example, these rows do the same thing:
@@ -767,6 +916,18 @@ echoRaw("a < b") -- Output is "a < b"
 > ```
 
 
+### echoSmart
+
+`echoSmart( value )`
+
+<small>[v1.3]</small>
+Output a value from a template in a "smart" way.
+This function calls [echoRaw()](#echoraw) if *value* [looks like HTML](#isvaluehtml).
+Otherwise is calls [echo()](#echo), unless the value is **nil** is which case it does nothing.
+
+> This function is used under the hood by `{{valueExpression}}`.
+
+
 ### generateFromTemplate
 
 `page = generateFromTemplate( path, templateString )`<br>
@@ -805,7 +966,8 @@ local params = {
 generateFromTemplate("/products/carpets.md", template, params)
 ```
 
-<small>[v1.1]</small> If the `pageInitializer` argument is given, it should be a callback function.
+<small>[v1.1]</small>
+If the `pageInitializer` argument is given, it should be a callback function.
 It will execute before any embedded code in the template just as if the function's body was the topmost part of the [header code block](Embedding-Lua#header-code-block).
 The function also will be called in the *template* context, so the usual global objects, like [page](Objects#page) or [params](Objects#params), are accessible like normally in a template.
 In other words, this is a good place to update page properties.
@@ -915,11 +1077,11 @@ Available in [config.before()](Site-Configuration#before) and [config.after()](S
 
 ### subpages
 
-`pages = subpages( [ allowCurrentPageToBeIncluded=false ] )`
+`pages = subpages( [ allowCurrentPageToBeIncluded=false ] ) -- Available in templates.`<br>
+`pages = subpages( pathPrefix ) -- [v1.3] Available anywhere.`
 
-Recursively get all pages in the current folder and below, sorted by [page.publishDate](Objects#pagepublishdate).
+Recursively get all pages in the current folder and below, sorted by [page.publishDate](Objects#pagepublishdate) from newest to oldest.
 Intended for index pages, but can be used anywhere.
-Available in templates.
 Example:
 
 ```markdown

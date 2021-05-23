@@ -1,4 +1,5 @@
-<small>[v1.2]</small> The XML module, available through the `xml` global, handles XML data parsing and contains XML and HTML related functionality.
+<small>[v1.2]</small>
+The XML module, available through the `xml` global, handles XML data parsing and contains XML and HTML related functionality.
 
 > **Note:** The API is very similar to [Penlight's](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML).
 > Most functions have new names, but the Penlight names also work.
@@ -7,7 +8,6 @@
 	- [Elements](#elements)
 	- [Example](#example)
 - [Functions](#functions)
-- [Element Methods](#element-methods)
 
 ---
 
@@ -77,21 +77,52 @@ Notice how all whitespace is preserved, and that CDATA sections become text.
 
 ## Functions
 
+Note: All functions can be called as methods on elements (i.e. `xml.toXml(element)` is the same as `element:toXml()`).
+
+- [addChild](#addchild)
 - [clone](#clone)
 - [compare](#compare)
+- [contentsToHtml](#contentstohtml)
+- [contentsToXml](#contentstoxml)
+- [eachChild](#eachchild)
+- [eachChildElement](#eachchildelement)
+- [eachMatchingChildElement](#eachmatchingchildelement)
 - [element](#element)
+- [encodeMoreEntities](#encodemoreentities)
+- [encodeRequiredEntities](#encoderequiredentities)
+- [filter](#filter)
+- [findAllElementsByName](#findallelementsbyname)
+- [getAttributes](#getattributes)
+- [getChildByName](#getchildbyname)
+- [getFirstElement](#getfirstelement)
+- [getHtmlText](#gethtmltext)
+- [getText](#gettext)
+- [getTextOfDirectChildren](#gettextofchildren)
 - [isElement](#iselement)
 - [isText](#istext)
 - [makeElementConstructors](#makeelementconstructors)
+- [mapElements](#mapelements)
+- [match](#match)
 - [newElement](#newelement)
 - [parseHtml](#parsehtml)
 - [parseXml](#parsexml)
 - [removeWhitespaceNodes](#removewhitespacenodes)
+- [setAttribute](#setattribute)
 - [substitute](#substitute)
 - [toHtml](#tohtml)
 - [toPrettyXml](#toprettyxml)
 - [toXml](#toxml)
+- [updateAttributes](#updateattributes)
 - [walk](#walk)
+
+
+### addChild
+
+`xml.addChild( element, childNode )`
+
+Add a child node to an element.
+
+> Penlight alias: `Element:add_direct_child()`
 
 
 ### clone
@@ -115,6 +146,53 @@ It can modify the values of these things for the clone by returning a modified s
 
 Returns **true** if the values are two nodes that look equal, **false** otherwise.
 Returns **false** if any value is not a node.
+
+
+### contentsToHtml
+
+`htmlString = xml.contentsToHtml( node )`
+
+<small>[v1.3]</small>
+Convert the child nodes of a node into an HTML string.
+
+Also see [xml.toHtml()](#tohtml).
+
+
+### contentsToXml
+
+`xmlString = xml.contentsToXml( node )`
+
+<small>[v1.3]</small>
+Convert the child nodes of a node into an XML string.
+
+Also see [xml.toXml()](#toxml).
+
+
+### eachChild
+
+`for childNode in xml.eachChild( element )`
+
+Iterate over child nodes.
+
+> Penlight alias: `Element:children()`
+
+
+### eachChildElement
+
+`for childElement in xml.eachChildElement( element )`
+
+Iterate over child elements (skipping over text nodes).
+
+> Penlight alias: `Element:childtags()`
+
+
+### eachMatchingChildElement
+
+`for childElement in xml.eachMatchingChildElement( element, tag )`
+
+Iterate over child elements that have the given tag name.
+
+<!-- > Penlight alias: `Element:matching_tags()` -->
 
 
 ### element
@@ -143,6 +221,102 @@ local chicken = xml.element("chicken", {
 Also see [xml.newElement()](#newelement).
 
 > Penlight alias: `xml.elem()`
+
+
+### encodeRequiredEntities
+
+`encodedString = xml.encodeRequiredEntities( string )`
+
+<small>[v1.3]</small>
+Encode `&`, `<`, `>`, `"` and `'` characters into XML/HTML entities (`&amp;` etc.).
+This is the same function as [entities()](Functions#entities).
+
+
+### encodeMoreEntities
+
+`html = xml.encodeMoreEntities( string )`
+
+<small>[v1.3]</small>
+Encode `&`, `<`, `>`, `"` and `'` characters into HTML entities (`&amp;` etc.).
+Also encodes some additional spaces and invisible characters, like `&nbsp;` and `&InvisibleTimes;`.
+
+
+### filter
+
+`xml.filter( element [, textSubstitutionCallback ] )`
+
+Clone an element and it's children.
+This is an alias for [xml.clone()](#clone).
+
+
+### findAllElementsByName
+
+`elements = xml.findAllElementsByName( element, tag [, doNotRecurse=false ] )`
+
+Get all child elements that have the given tag, optionally non-recursively.
+
+> Penlight alias: `Element:get_elements_with_name()`
+
+
+### getAttributes
+
+`attributes = xml.getAttributes( element )`
+
+Get the attributes table for an element (i.e. `element.attr`).
+Note that the actual table is returned - not a copy of it!
+
+Note: You can use [xml.setAttribute()](#setattribute) or [xml.updateAttributes()](#updateattributes) for updating attributes.
+
+> Penlight alias: `Element:get_attribs()`
+
+
+### getChildByName
+
+`childElement = xml.getChildByName( element, tag )`
+
+Get the first child element with a given tag name.
+Returns **nil** if none exist.
+
+> Penlight alias: `Element:child_with_name()`
+
+
+### getFirstElement
+
+`childElement = xml.getFirstElement( element )`
+
+Get the first child element.
+Returns **nil** if none exist.
+
+> Penlight alias: `Element:first_childtag()`
+
+
+### getHtmlText
+
+`text = xml.getHtmlText( element )`
+
+<small>[v1.3]</small>
+Get the full text value of an element (i.e. the concatenation of all child text nodes, recursively).
+Unlike [xml.getText()](#gettext), this function is aware of HTML-specific properties, e.g. that the `alt` attribute of `<img>` tags can be used as a textual replacement for the image.
+
+
+### getText
+
+`text = xml.getText( element )`
+
+Get the full text value of an element (i.e. the concatenation of all child text nodes, recursively).
+
+Also see [xml.getHtmlText()](#gethtmltext).
+
+
+### getTextOfDirectChildren
+
+`text = xml.getTextOfDirectChildren( element )`
+
+Get the full text value of an element's direct children (i.e. the concatenation of all child text nodes, non-recursively).
+
+(In most cases you probably want to use [xml.getText()](#gettext) or [xml.getHtmlText()](#gethtmltext) instead of this function.)
+
+> Penlight alias: `Element:get_text()`
 
 
 ### isElement
@@ -188,6 +362,28 @@ print(document) -- <bowl size="small"><fruit>Apple</fruit><fruit>Orange</fruit><
 ```
 
 > Penlight alias: `xml.tags()`
+
+
+### mapElements
+
+`element         = xml.mapElements( element, callback )`<br>
+`replacementNode = callback( childElement )`
+
+Visit and call a function on all child elements of an element (non-recursively), possibility modifying the document.
+Returning a node from the callback replaces the current element, while returning **nil** removes it.
+
+> Penlight alias: `Element:maptags()`
+
+
+### match
+
+`matches = xml.match( document, xmlStringPattern )`<br>
+`matches = xml.match( document, elementPattern )`
+
+Find things in a document by supplying a pattern.
+This is the opposite function of [xml.substitute()](#substitute).
+See the [Penlight manual](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML) on the subject for more info (look for the sections describing templates).
+Returns **nil** and a message on error.
 
 
 ### newElement
@@ -242,7 +438,7 @@ print(document[1].tag) -- bar
 Recursively remove all text nodes that don't contain any non-whitespace characters from the document.
 
 ```lua
-print(document)
+print(document:toXml())
 --[[ Output:
 <horses>
 	<horse>
@@ -255,22 +451,35 @@ print(document)
 ]]
 
 xml.removeWhitespaceNodes(document)
-print(document)
+print(document:toXml())
 --[[ Output:
 <horses><horse><name> Glitter </name></horse><horse><name>Rush  </name></horse></horses>
 ]]
 ```
 
 
+### setAttribute
+
+`xml.setAttribute( element, attributeName, attributeValue )`<br>
+`xml.setAttribute( element, attributeName, nil )`
+
+Add a new attribute, or update the value of an existing.
+Specify a **nil** value to remove the attribute.
+
+> Penlight alias: `Element:set_attrib()`
+
+
 ### substitute
 
-`newDocument = xml.substitute( xmlString, data )`
+`newDocument = xml.substitute( xmlString, data )`<br>
 `newDocument = xml.substitute( document,  data )`
 
 Create a substituted copy of a document.
-This is the opposite function of [Element:match()](#elementmatch).
+This is the opposite function of [xml.match()](#match).
 See the [Penlight manual](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML) on the subject for more info (look for the sections describing templates).
 Returns **nil** and a message on error.
+
+> Penlight alias: `Element:subst()`
 
 
 ### toHtml
@@ -360,13 +569,28 @@ print(xml.toXml(document, '<?xml version="1.0"?>'))
 Also see [xml.toPrettyXml()](#toprettyxml).
 
 
+### updateAttributes
+
+`xml.updateAttributes( element, attributes )`
+
+Add new attributes, or update the values of existing.
+
+> Penlight alias: `Element:set_attribs()`
+
+
 ### walk
 
 `xml.walk( document, depthFirst, callback )`<br>
-`callback = function( tag, element )`
+`traversalAction = callback( tag, element )`<br>
+`traversalAction = "stop"|"ignorechildren"|nil`
 
 Have a function recursively be called on every element in a document (including itself and excluding text nodes).
-If `depthFirst` is set then child elements are visited before parent elements.
+If `depthFirst` is **true** then child elements are visited before parent elements.
+
+Return `"stop"` from the callback to stop the traversal completely,
+return `"ignorechildren"` to make the traversal skip all children (unless `depthFirst` is **true** in which case it does nothing),
+or return **nil** (or nothing) to continue the traversal.
+
 Example:
 
 ```lua
@@ -377,229 +601,5 @@ xml.walk(document, false, function(tag, el)
 	end
 end)
 ```
-
-
-
-## Element Methods
-
-- [Element.addChild](#elementaddchild)
-- [Element.eachChild](#elementeachchild)
-- [Element.eachChildElement](#elementeachchildelement)
-- [Element.eachMatchingChildElement](#elementeachmatchingchildelement)
-- [Element.filter](#elementfilter)
-- [Element.findAllElementsByName](#elementfindallelementsbyname)
-- [Element.getAttributes](#elementgetattributes)
-- [Element.getChildByName](#elementgetchildbyname)
-- [Element.getFirstElement](#elementgetfirstelement)
-- [Element.getText](#elementgettext)
-- [Element.getTextOfDirectChildren](#elementgettextofchildren)
-- [Element.mapElements](#elementmapelements)
-- [Element.match](#elementmatch)
-- [Element.removeWhitespaceNodes](#removewhitespacenodes)
-- [Element.setAttribute](#elementsetattribute)
-- [Element.substitute](#elementsubstitute)
-- [Element.toHtml](#elementtohtml)
-- [Element.toPrettyXml](#elementtoprettyxml)
-- [Element.toXml](#elementtoxml)
-- [Element.updateAttributes](#elementupdateattributes)
-
-
-### Element.addChild
-
-`Element:addChild( childNode )`
-
-Add a child node to the element.
-
-> Penlight alias: `Element:add_direct_child()`
-
-
-### Element.eachChild
-
-`for childNode in Element:eachChild( )`
-
-Iterate over child nodes.
-
-> Penlight alias: `Element:children()`
-
-
-### Element.eachChildElement
-
-`for childElement in Element:eachChildElement( )`
-
-Iterate over child elements (skipping over text nodes).
-
-> Penlight alias: `Element:childtags()`
-
-
-### Element.eachMatchingChildElement
-
-`for childElement in Element:eachMatchingChildElement( tag )`
-
-Iterate over child elements that have the given tag name.
-
-<!-- > Penlight alias: `Element:matching_tags()` -->
-
-
-### Element.filter
-
-`Element:filter( [ textSubstitutionCallback ] )`
-
-Clones the element and it's children.
-This is the same function as [xml.clone()](#clone).
-
-If the `textSubstitutionCallback` arguments is given, it should be a function with this signature:
-
-`text = textSubstitutionCallback( text, kind, parentElement )`
-
-This function is called for every text node, tag name and attribute in the node tree.
-It can modify the values of these things for the clone by returning a modified string.
-`kind` will be `"*TEXT"` for text nodes, `"*TAG"` for tag names, and the attribute name for attributes.
-
-
-### Element.findAllElementsByName
-
-`elements = Element:findAllElementsByName( tag [, doNotRecurse=false ] )`
-
-Get all child elements that have the given tag, optionally non-recursively.
-
-> Penlight alias: `Element:get_elements_with_name()`
-
-
-### Element.getAttributes
-
-`attributes = Element:getAttributes( )`
-
-Get the attributes table (i.e. `Element.attr`).
-Note that the actual table is returned - not a copy of it!
-
-Note: You can use [Element:setAttribute()](#elementsetattribute) or [Element:updateAttributes()](#elementupdateattributes) for updating attributes.
-
-> Penlight alias: `Element:get_attribs()`
-
-
-### Element.getChildByName
-
-`element = Element:getChildByName( tag )`
-
-Get the first child element with a given tag name.
-Returns **nil** if none exist.
-
-> Penlight alias: `Element:child_with_name()`
-
-
-### Element.getFirstElement
-
-`element = Element:getFirstElement( )`
-
-Get the first child element.
-Returns **nil** if none exist.
-
-> Penlight alias: `Element:first_childtag()`
-
-
-### Element.getText
-
-`text = Element:getText( )`
-
-Get the full text value of the element (i.e. the concatenation of all child text nodes, recursively).
-
-
-### Element.getTextOfDirectChildren
-
-`text = Element:getTextOfDirectChildren( )`
-
-Get the full text value of the element's direct children (i.e. the concatenation of all child text nodes, non-recursively).
-
-(In most cases you probably want to use [Element:getText()](#elementgettext) instead of this method.)
-
-> Penlight alias: `Element:get_text()`
-
-
-### Element.mapElements
-
-`self            = Element:mapElements( callback )`<br>
-`replacementNode = callback( childElement )`
-
-Visit and call a function on all child elements of the element (non-recursively), possibility modifying the document.
-Returning a node from the callback replaces the current element, while returning **nil** removes it.
-
-> Penlight alias: `Element:maptags()`
-
-
-### Element.match
-
-`matches = Element:match( xmlStringPattern )`<br>
-`matches = Element:match( elementPattern )`
-
-Find things in the document by supplying a pattern.
-This is the opposite function of [Element:substitute()](#elementsubstitute).
-See the [Penlight manual](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML) on the subject for more info (look for the sections describing templates).
-Returns **nil** and a message on error.
-
-
-### Element.removeWhitespaceNodes
-
-`Element:removeWhitespaceNodes()`
-
-Recursively remove all text nodes that don't contain any non-whitespace characters from the document.
-This is the same function as [xml.removeWhitespaceNodes()](#removewhitespacenodes).
-
-
-### Element.setAttribute
-
-`Element:setAttribute( attributeName, attributeValue )`<br>
-`Element:setAttribute( attributeName, nil )`
-
-Add a new attribute, or update the value of an existing.
-Specify a **nil** value to remove the attribute.
-
-> Penlight alias: `Element:set_attrib()`
-
-
-### Element.substitute
-
-`newDocument = Element:substitute( data )`
-
-Create a substituted copy of a document.
-This is the same function as [xml.substitute()](#substitute), and the opposite of [Element:match()](#elementmatch).
-See the [Penlight manual](https://lunarmodules.github.io/Penlight/manual/06-data.md.html#XML) on the subject for more info (look for the sections describing templates).
-Returns **nil** and a message on error.
-
-> Penlight alias: `Element:subst()`
-
-
-### Element.toHtml
-
-`htmlString = Element:toHtml( [ preface=false ] )`
-
-Convert the node into an HTML string.
-This is the same function as [xml.toHtml()](#tohtml).
-
-
-### Element.toPrettyXml
-
-`xmlString = Element:toPrettyXml( [ initIndent="", indent=noIndent, attrIndent=noIndent, preface=false ] )`
-
-Convert the node into an XML string with some "pretty" modifications.
-This is the same function as [xml.toPrettyXml()](#toprettyxml).
-
-(Generally, you probably want to use [Element:toXml()](#elementtoxml) instead of this method.)
-
-
-### Element.toXml
-
-`xmlString = Element:toXml( [ preface=false ] )`
-
-Convert the node into an XML string.
-This is the same function as [xml.toXml()](#toxml).
-
-
-### Element.updateAttributes
-
-`Element:updateAttributes( attributes )`
-
-Add new attributes, or update the values of existing.
-
-> Penlight alias: `Element:set_attribs()`
 
 

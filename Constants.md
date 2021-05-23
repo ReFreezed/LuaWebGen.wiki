@@ -1,7 +1,8 @@
 ### `DATA_FILE_EXTENSIONS`
 
-Array of data file extensions that LuaWebGen understands. Currently contains `"lua"`, `"toml"` and `"xml"`.
+Array of data file extensions that LuaWebGen understands. Currently contains `"json"`, `"lua"`, `"toml"` and `"xml"`.
 
+- `.json` - JSON files.
 - `.lua` - Lua files. These must return a value (that's not **nil**).
 - `.toml` - [TOML](https://toml.io/en/) files.
 - `.xml` - XML files. (See the [XML module](XML))

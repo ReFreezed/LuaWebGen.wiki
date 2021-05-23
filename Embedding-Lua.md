@@ -39,7 +39,9 @@ If the block contains a value expression then the result is echoed:
 {{ print("Hello!") --[[ The print function returns nothing, so nothing is echoed here either. ]] }}
 ```
 
-Otherwise the code just runs:
+> Under the hood, `{{valueExpression}}` calls [echoSmart()](Functions#echosmart).
+
+Otherwise, the code just runs:
 
 ```html
 <p>

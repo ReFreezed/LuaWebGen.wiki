@@ -5,6 +5,7 @@ These are global objects.
 - [Other Objects](#other-objects)
 	- [data](#data)
 	- [params](#params)
+	- [scripts](#scripts)
 
 ---
 
@@ -13,6 +14,12 @@ These are global objects.
 ## `site`
 
 These values can be configured in [config.lua](Site-Configuration).
+
+- [site.baseUrl](#sitebaseurl)
+- [site.defaultLayout](#sitedefaultlayout)
+- [site.description](#sitedescription)
+- [site.languageCode](#sitelanguagecode)
+- [site.title](#sitetitle)
 
 
 ### site.baseUrl
@@ -25,6 +32,11 @@ The base part of the website's URL, e.g. `"http://www.example.com/"`.
 The default layout pages will use.
 The default value is `"page"` (which corresponds to the file `layouts/page.html`).
 Setting this to an empty string will make pages use no layout by default.
+
+
+### site.description
+
+A description for the website.
 
 
 ### site.languageCode
@@ -42,6 +54,24 @@ The title of the website.
 ## `page`
 
 Note that all fields become read-only after the page content has been generated (or after [lock()](Functions#lock) has been called).
+
+- [page.aliases](#pagealiases)
+- [page.content](#pagecontent)
+- [page.date](#pagedate)
+- [page.dateModified](#pagedatemodified)
+- [page.description](#pagedescription)
+- [page.isDraft](#pageisdraft)
+- [page.isHome](#pageishome)
+- [page.isIndex](#pageisindex)
+- [page.isPage](#pageispage)
+- [page.isSpecial](#pageisspecial)
+- [page.layout](#pagelayout)
+- [page.params](#pageparams)
+- [page.permalink](#pagepermalink)
+- [page.publishDate](#pagepublishdate)
+- [page.redirectionTarget](#pageredirectiontarget)
+- [page.title](#pagetitle)
+- [page.url](#pageurl)
 
 
 ### page.aliases
@@ -62,7 +92,10 @@ page.aliases = {"/how-to-make-omelet/", "/omelet-tutorial/"}
 ### page.content
 
 [readonly]
-The HTML contents of the current page. Available in layouts (empty otherwise). Example:
+The HTML content of the current page.
+Available in layouts (and later).
+Trying to access the content before it has finished generating or in an invalid situation will raise an error.
+Example:
 
 ```html
 <!-- layouts/page.html -->
@@ -80,14 +113,31 @@ The HTML contents of the current page. Available in layouts (empty otherwise). E
 ### page.date
 
 What date the page was created.
+Even though the default value is the time the file was last modified (if that information is accessible by the program)
+it's still recommended that every page update this to an explicit value (otherwise the date may end up being 1970-01-01).
 See [[datetime|Datetime]] for the date format.
-Also see [page.publishDate](#pagepublishdate).
+Also see [page.publishDate](#pagepublishdate) and [page.dateModified](#pagedatemodified).
+
+> **Note:** Every page generated with [generateFromTemplate()](Functions#generatefromtemplate) should update this value because there's no source file to grab the modified time from.
+
+
+### page.dateModified
+
+[v1.3]
+What date the page was last modified.
+If this isn't set then the value of [page.date](#pagedate) is used.
+See [[datetime|Datetime]] for the date format.
+
+
+### page.description
+
+A description for the current page.
 
 
 ### page.isDraft
 
 If the current page is a draft.
-Drafts are excluded from the building process (unless the [--drafts](Command-Line#--drafts) option is used).
+Drafts are excluded from the website build (unless the [--drafts](Command-Line#--drafts) option is used).
 
 
 ### page.isHome
@@ -141,7 +191,7 @@ This URL is absolute.
 ### page.publishDate
 
 What date the page was, or is going to be, published.
-If the date is in the future then the page is excluded from the build process.
+If the date is in the future (of past the date specified by the [--date](Command-Line#--date) option) then the page is excluded from the website build.
 If this isn't set then the value of [page.date](#pagedate) is used.
 See [[datetime|Datetime]] for the date format.
 
@@ -181,6 +231,17 @@ See [DATA_FILE_EXTENSIONS](Constants#data_file_extensions) for supported data fo
 
 `params` or `P`
 
-Table for storing any custom data you want. Aliases for [page.params](#pageparams).
+Table for storing any custom data you want.
+Aliases for [page.params](#pageparams).
+
+
+### scripts
+
+<small>[v1.3]</small>
+Access scripts from the *scripts* folder.
+Type e.g. `scripts.foo()` to call the function returned by of `scripts/foo.lua`.
+Files can be in subfolders (e.g. type `scripts.abc.xyz` to access `scripts/abc/xyz.lua`).
+
+Note that scripts can be accessed with or without the prefix `scripts.` - this object mostly exists in case there's a name conflict between a script and one of LuaWebGen's existing globals.
 
 
