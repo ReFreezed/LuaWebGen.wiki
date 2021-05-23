@@ -450,7 +450,7 @@ print(document:toXml())
 </horses>
 ]]
 
-xml.removeWhitespaceNodes(document)
+document:removeWhitespaceNodes()
 print(document:toXml())
 --[[ Output:
 <horses><horse><name> Glitter </name></horse><horse><name>Rush  </name></horse></horses>
@@ -494,7 +494,7 @@ Example:
 ```lua
 local document = xml.parseHtml('<html  x = "y"  ><body><input type=text disabled></body></html>')
 
-print(xml.toHtml(document))
+print(document:toHtml())
 --[[ Output:
 <html x="y"><body><input type="text" disabled></body></html>
 ]]
@@ -518,14 +518,14 @@ Examples:
 ```lua
 local document = xml.parseXml('<foo x="y"><bar/></foo>')
 
-print(xml.toPrettyXml(document, "", "  "))
+print(document:toPrettyXml("", "  "))
 --[[ Output:
 <foo x="y">
   <bar/>
 </foo>
 ]]
 
-print(xml.toPrettyXml(document, "", "    ", "  ", '<?xml version="1.0"?>'))
+print(document:toPrettyXml("", "    ", "  ", '<?xml version="1.0"?>'))
 --[[ Output:
 <?xml version="1.0"?>
 <foo
@@ -554,12 +554,12 @@ Examples:
 ```lua
 local document = xml.parseXml('<foo  x = "y"  ><bar /></foo>')
 
-print(xml.toXml(document))
+print(document:toXml())
 --[[ Output:
 <foo x="y"><bar/></foo>
 ]]
 
-print(xml.toXml(document, '<?xml version="1.0"?>'))
+print(document:toXml('<?xml version="1.0"?>'))
 --[[ Output:
 <?xml version="1.0"?>
 <foo x="y"><bar/></foo>
@@ -594,7 +594,7 @@ or return **nil** (or nothing) to continue the traversal.
 Example:
 
 ```lua
-xml.walk(document, false, function(tag, el)
+document:walk(false, function(tag, el)
 	if tag == "dog" then
 		local dogName = (el.attr.name or "something")
 		printf("Found doggo called %s!", dogName)
