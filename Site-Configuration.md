@@ -2,6 +2,7 @@ Site-specific configurations are stored in `config.lua` in the site root.
 The file is expected to return a table with any of these fields:
 
 - title (see [site](Objects#sitetitle))
+- description (see [site](Objects#sitedescription))
 - baseUrl (required, see [site](Objects#sitebaseurl))
 - languageCode (see [site](Objects#sitelanguagecode))
 - defaultLayout (see [site](Objects#sitedefaultlayout))
