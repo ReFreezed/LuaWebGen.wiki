@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 These are global objects.
 
 - [site](#site)
@@ -76,7 +81,7 @@ Note that all fields become read-only after the page content has been generated 
 
 ### page.aliases
 
-A list of URLs that point to previous locations of the current page.
+A list of URLs that point to previous locations of the page.
 This serves the same purpose as [config.redirections](Site-Configuration#redirections).
 Example:
 
@@ -91,8 +96,8 @@ page.aliases = {"/how-to-make-omelet/", "/omelet-tutorial/"}
 
 ### page.content
 
-[readonly]
-The HTML content of the current page.
+<small>[readonly]</small>
+The HTML content of the page.
 Available in layouts (and later).
 Trying to access the content before it has finished generating or in an invalid situation will raise an error.
 Example:
@@ -123,7 +128,7 @@ Also see [page.publishDate](#pagepublishdate) and [page.dateModified](#pagedatem
 
 ### page.dateModified
 
-[v1.3]
+<small>[v1.3]</small>
 What date the page was last modified.
 If this isn't set then the value of [page.date](#pagedate) is used.
 See [[datetime|Datetime]] for the date format.
@@ -131,37 +136,37 @@ See [[datetime|Datetime]] for the date format.
 
 ### page.description
 
-A description for the current page.
+A description for the page.
 
 
 ### page.isDraft
 
-If the current page is a draft.
+If the page is a draft.
 Drafts are excluded from the website build (unless the [--drafts](Command-Line#--drafts) option is used).
 
 
 ### page.isHome
 
-[readonly]
-If the current page is the root index page, aka the homepage.
+<small>[readonly]</small>
+If the page is the root index page, aka the homepage.
 
 
 ### page.isIndex
 
-[readonly]
-If the current page is an index page.
+<small>[readonly]</small>
+If the page is an index page.
 
 
 ### page.isPage
 
-[readonly]
-If the current page is in fact a page.
+<small>[readonly]</small>
+If the page is in fact a page.
 This value is **true** for HTML/Markdown files, and **false** for CSS files for example.
 
 
 ### page.isSpecial
 
-If the current page is some kind of special page.
+If the page is some kind of special page.
 Special pages are ignored by [subpages()](Functions#subpages).
 Set this to **true** for e.g. 404 error pages.
 
@@ -175,7 +180,7 @@ Setting this to an empty string will make the page not use any layout.
 
 ### page.params
 
-[readonly]
+<small>[readonly]</small>
 Table for storing any custom data you want.
 Also see the [params/P](#params) aliases.
 Note that while the table itself cannot be swapped out, fields of the table can be updated freely.
@@ -183,36 +188,41 @@ Note that while the table itself cannot be swapped out, fields of the table can 
 
 ### page.permalink
 
-[readonly]
-The permanent URL for the current page.
+<small>[readonly]</small>
+The permanent URL for the page.
 This URL is absolute.
 
 
 ### page.publishDate
 
 What date the page was, or is going to be, published.
-If the date is in the future (of past the date specified by the [--date](Command-Line#--date) option) then the page is excluded from the website build.
+If the date is in the future (or past the date specified by the [--date](Command-Line#--date) option) then the page is excluded from the website build.
 If this isn't set then the value of [page.date](#pagedate) is used.
 See [[datetime|Datetime]] for the date format.
 
 
 ### page.redirectionTarget
 
-[readonly]
+<small>[readonly]</small>
 On [redirection pages](Site-Configuration#redirectionlayout), this value is set to the redirection target URL.
 Otherwise, it's empty.
 
 
 ### page.title
 
-The title of the current page.
+The title of the page.
 Every page should update this value.
 
 
 ### page.url
 
-[readonly]
-The relative URL to the current page on the site.
+<small>[readonly]</small>
+The relative URL to the page on the site.
+
+> **Note:** If [site.baseUrl](#sitebaseurl) has a path containing a subdirectory then this URL is relative to that directory and not to the host name.
+> For example, if `site.baseUrl` is `"http://example.com/abc/"` then `page.url` for the file `content/foo.md` will be `"/foo/"` and [page.permalink](#pagepermalink) will be `"http://example.com/abc/foo/"`.
+> Or, in other words, `page.url` for a file will always be the same no matter what `site.baseUrl` is.
+> Use [url()](Functions#url) to safely link to a page using `page.url`.
 
 
 

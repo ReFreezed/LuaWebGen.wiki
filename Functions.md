@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 - [Utility Functions](#utility-functions)
 - [Context-Specific Functions](#context-specific-functions)
 
@@ -48,6 +53,7 @@
 - [newStringBuilder](#newstringbuilder)
 - [now](#now)
 - [pairsSorted](#pairssorted)
+- [percent](#percent)
 - [prettyUrl](#prettyurl)
 - [printf](#printf)
 - [printfOnce](#printfonce)
@@ -69,6 +75,7 @@
 - [urlAbs](#urlabs)
 - [urlExists](#urlexists)
 - [urlize](#urlize)
+- [urlRaw](#urlraw)
 - [validateUrls](#validateurls)
 - [warning](#warning)
 - [warningOnce](#warningonce)
@@ -85,7 +92,7 @@ Create a simple HTML `<a>` element.
 
 `n = ceil( n )`
 
-Alias for [math.ceil()](http://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
+Alias for [math.ceil()](https://www.lua.org/manual/5.1/manual.html#pdf-math.ceil).
 
 
 ### chooseExistingFile
@@ -114,7 +121,7 @@ Short form for `chooseExistingFile(pathWithoutExtension, IMAGE_EXTENSIONS)`.
 Remove all items from *array* after the given length.
 Example:
 
-```md
+```markdown
 # Latest Posts
 
 {{ fori subpage in clampArray(subpages(), 3) }}
@@ -140,7 +147,7 @@ local css = cssPrefix("flex", "auto")
 
 `string = date( format [, time=now ] )`
 
-Alias for [os.date()](http://www.lua.org/manual/5.1/manual.html#pdf-os.date).
+Alias for [os.date()](https://www.lua.org/manual/5.1/manual.html#pdf-os.date).
 (See the [C docs for date format](https://www.cplusplus.com/reference/ctime/strftime/).)
 
 
@@ -164,7 +171,7 @@ Short form for `error(F(format, ...), level)`.
 
 `string = F( format, ... )`
 
-Alias for [string.format()](http://www.lua.org/manual/5.1/manual.html#pdf-string.format).
+Alias for [string.format()](https://www.lua.org/manual/5.1/manual.html#pdf-string.format).
 
 
 ### fileExists
@@ -223,7 +230,7 @@ Get all items in the array whose `attribute` is `value`.
 
 `n = floor( n )`
 
-Alias for [math.floor()](http://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
+Alias for [math.floor()](https://www.lua.org/manual/5.1/manual.html#pdf-math.floor).
 
 
 ### formatTemplate
@@ -482,14 +489,14 @@ Convert Markdown to HTML.
 
 `n = max( n1, n2, ... )`
 
-Alias for [math.max()](http://www.lua.org/manual/5.1/manual.html#pdf-math.max).
+Alias for [math.max()](https://www.lua.org/manual/5.1/manual.html#pdf-math.max).
 
 
 ### min
 
 `n = min( n1, n2, ... )`
 
-Alias for [math.min()](http://www.lua.org/manual/5.1/manual.html#pdf-math.min).
+Alias for [math.min()](https://www.lua.org/manual/5.1/manual.html#pdf-math.min).
 
 
 ### newStringBuilder
@@ -522,9 +529,17 @@ Get the current date and time as a [datetime](Datetime) string.
 
 `for key, value in pairsSorted( table )`
 
-Like [pairs()](http://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table,
+Like [pairs()](https://www.lua.org/manual/5.1/manual.html#pdf-pairs), iterate over the fields of a table,
 but in alphabetic order of the keys ([sorted naturally](https://en.wikipedia.org/wiki/Natural_sort_order)).
 Note that the function does not detect additions or removals of table fields during the iteration.
+
+
+### percent
+
+`encodedString = percent( string )`
+
+<small>[v1.4]</small>
+Percent-encode all unreserved characters in a string for use in a URL (spaces become `%20`, `/` become `%2F` etc.).
 
 
 ### prettyUrl
@@ -535,10 +550,10 @@ Make a URL look nice for displaying as text.
 Example:
 
 ```lua
-local url   = "https://www.animals.com/dogs/"
-local label = prettyUrl(url) -- "animals.com/dogs"
+local dogsUrl = "https://www.animals.com/dogs/"
+local label   = prettyUrl(dogsUrl) -- "animals.com/dogs"
 
-echof('<a href="%s">%s</a>', url, label)
+echof('<a href="%s">%s</a>', dogsUrl, label)
 ```
 
 Also see [a()](#a).
@@ -749,13 +764,22 @@ Remove surrounding newlines from a string.
 
 ### url
 
-`encodedString = url( urlString )`
+`encodedUrl = url( urlString )`
 
-Percent-encode a URL (spaces become `%20` etc.).
+Percent-encode essential characters in a URL (spaces become `%20` etc.).
+Does not encode `%`, so it's OK for the URL to already have some percent-encoded characters.
+If the URL is relative then the path part of [site.baseUrl](Objects#sitebaseurl), if it has one, is prepended (keeping the URL relative).
+Examples:
+
+```lua
+print(url"/hello world.jpg")
+-- Output if baseUrl is "http://example.com/":     /hello%20world.jpg
+-- Output if baseUrl is "http://example.com/abc/": /abc/hello%20world.jpg
+```
 
 > **Note:** `url()` does not encode HTML entities, like ampersand, thus does not produce valid HTML:
 > ```lua
-> local src  = url"/thumb.php?size=200&name=Hello world!"
+> local src  = url("/thumb.php?size=200&name=Hello world!")
 > local html = F('<img src="%s">', entities(src)) -- Correct.
 > local html = F('<img src="%s">', src) -- Incorrect.
 > ```
@@ -763,9 +787,9 @@ Percent-encode a URL (spaces become `%20` etc.).
 
 ### urlAbs
 
-`encodedString = urlAbs( urlString )`
+`encodedUrl = urlAbs( urlString )`
 
-Same as [url()](#url) but also prepends [site.baseUrl](Objects#sitebaseurl) to relative URLs, making them absolute.
+Same as [url()](#url) but prepends the whole [site.baseUrl](Objects#sitebaseurl) to relative URLs, making them absolute.
 
 
 ### urlExists
@@ -780,9 +804,9 @@ Example:
 
 ```lua
 function config.validate()
-	local url = "/old-folder/my-post/"
-	if not urlExists(url) then
-		error("Page is missing: "..url)
+	local oldUrl = "/old-folder/my-post/"
+	if not urlExists(oldUrl) then
+		error("Page is missing: "..oldUrl)
 	end
 end
 ```
@@ -798,6 +822,14 @@ Useful e.g. when converting page titles to URL slugs.
 ```lua
 urlize("Hello, big world!") -- "hello-big-world"
 ```
+
+
+### urlRaw
+
+`encodedUrl = urlRaw( urlString )`
+
+<small>[v1.4]</small>
+Same as [url()](#url) but does not prepend anything to relative URLs.
 
 
 ### validateUrls
@@ -1088,7 +1120,7 @@ Example:
 # Blog Archive
 
 {{ fori page in subpages() }}
-- [{{ os.date("%Y-%m-%d", toTime(page.publishDate)) }} {{ page.title }}]({{ page.url }})
+- [{{ os.date("%Y-%m-%d", toTime(page.publishDate)) }} {{ page.title }}]({{ url(page.url) }})
 {{ end }}
 ```
 

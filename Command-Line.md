@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 To use LuaWebGen, navigate to your site's root folder and run this from the command line:
 
 ```batch

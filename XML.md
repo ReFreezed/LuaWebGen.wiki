@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 <small>[v1.2]</small>
 The XML module, available through the `xml` global, handles XML data parsing and contains XML and HTML related functionality.
 

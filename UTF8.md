@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 <small>[v1.3]</small> The UTF-8 module, available through the `utf8` global, contains some UTF-8 related helper functions.
 
 Note: Positions and lengths are given in bytes, unless otherwise specified.

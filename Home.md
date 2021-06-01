@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 Welcome to the LuaWebGen documentation. See the sidebar for all topics.
 
 - [Terminology](#terminology)

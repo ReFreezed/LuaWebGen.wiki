@@ -1,3 +1,7 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
 ### `DATA_FILE_EXTENSIONS`
 
 Array of data file extensions that LuaWebGen understands. Currently contains `"json"`, `"lua"`, `"toml"` and `"xml"`.

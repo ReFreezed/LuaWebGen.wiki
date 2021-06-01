@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 Site-specific configurations are stored in `config.lua` in the site root.
 The file is expected to return a table with any of these fields:
 
@@ -310,8 +315,7 @@ Options -Indexes
 
 ### htaccess.redirect
 
-If **true** then [rewrite directives](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html)
-are added for all page aliases and redirections.
+If **true** then [rewrite directives](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html) are added for all page aliases and redirections.
 To control where the directives are inserted, if you already have an `.htaccess` file, add the following line where they should be inserted:
 
 ```aconf

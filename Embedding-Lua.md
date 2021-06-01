@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 - [Code Blocks](#code-blocks)
 - [Control Structures](#control-structures)
 - [Header Code Block](#header-code-block)
@@ -139,7 +144,7 @@ Templateified `for` statements have several simplified versions:
 
 A code block at the top of the page is commonly used as a place for setting page properties. Example:
 
-```md
+```markdown
 {{
 page.title  = "Cool Dogs"
 page.date   = "1999-06-29 15:00"

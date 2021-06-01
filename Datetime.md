@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaWebGen website](http://luawebgen.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 This page describes the date and time format used in LuaWebGen.
 
 The calendrical calculations always assume a Gregorian calendar, with no leap seconds.
